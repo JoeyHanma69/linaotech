@@ -405,3 +405,35 @@ section::after{
 }
 @keyframes bloom{from{opacity:0;transform:translateY(-50%) scale(.55)}
                  to{opacity:1;transform:translateY(-50%) scale(1)}}
+
+/* ===========================================================
+   Ink rail: a brush stroke down the left edge that lays itself
+   down as the page is scrolled. Reading progress, drawn in ink.
+   =========================================================== */
+.ink-rail{
+  position:fixed;left:26px;top:0;width:40px;height:100vh;height:100svh;
+  z-index:4;pointer-events:none;
+}
+.ink-rail .ink{stroke-dasharray:1}
+.ink-rail .wide{opacity:.16}
+.ink-rail .mid{opacity:.55}
+.ink-rail .fine{opacity:.95}
+
+/* Driven by document scroll. scroll() went Baseline on 27 Oct 2026 and
+   runs off the main thread, so this costs nothing per frame. Without
+   support the stroke is simply drawn in full - decoration either way,
+   never a blank or broken state. */
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .ink-rail .ink{
+      animation:ink-draw linear both;
+      animation-timeline:scroll(root block);
+    }
+    .ink-rail .mid{animation-range:0% 97%}
+    .ink-rail .wide{animation-range:0% 94%}
+  }
+}
+@keyframes ink-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* No room for a gutter on a narrow screen, and it would sit over the text. */
+@media (max-width:1100px){.ink-rail{display:none}}

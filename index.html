@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
       media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/css/style.css?v=10">
-<link rel="stylesheet" href="/css/hero.css?v=10">
+<link rel="stylesheet" href="/css/style.css?v=11">
+<link rel="stylesheet" href="/css/hero.css?v=11">
 </head>
 <body>
 
@@ -387,6 +387,25 @@
   </div>
 </header>
 
+<!-- A brush stroke down the edge that lays itself down as you scroll.
+     Decorative only: aria-hidden, no pointer events, and if the browser
+     cannot drive it the stroke simply sits fully drawn. -->
+<svg class="ink-rail" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="inkg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#C9A227" stop-opacity=".15"/>
+      <stop offset=".18" stop-color="#E6CE92" stop-opacity=".9"/>
+      <stop offset=".62" stop-color="#C9A227" stop-opacity=".75"/>
+      <stop offset="1"   stop-color="#B4302A" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#inkg)" stroke-linecap="round">
+    <path class="ink wide" pathLength="1" stroke-width="7"   d="M21 12 C31 168 10 332 22 494 C34 656 11 816 20 988"/>
+    <path class="ink mid"  pathLength="1" stroke-width="3.2" d="M21 12 C31 168 10 332 22 494 C34 656 11 816 20 988"/>
+    <path class="ink fine" pathLength="1" stroke-width="1.1" d="M21 12 C31 168 10 332 22 494 C34 656 11 816 20 988"/>
+  </g>
+</svg>
+
 <main id="main" tabindex="-1">
 
   <section id="services">
@@ -617,7 +636,7 @@
   </div>
 </footer>
 
-<script src="/js/main.js?v=10" defer></script>
+<script src="/js/main.js?v=11" defer></script>
 
 <script type="application/ld+json">
 {
