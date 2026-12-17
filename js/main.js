@@ -122,3 +122,17 @@
     });
   });
 })();
+
+/* Run the decorative layer only in the section on screen. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var secs = document.querySelectorAll('section');
+  if (!secs.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle('fx-on', e.isIntersecting);
+    });
+  }, { rootMargin: '10% 0px 10% 0px' });
+  for (var i = 0; i < secs.length; i++) io.observe(secs[i]);
+})();
