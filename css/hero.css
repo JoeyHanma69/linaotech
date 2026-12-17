@@ -9,12 +9,12 @@
 .u2{transform-origin:1126px 936px;animation:sp 300s linear infinite reverse}
 @keyframes sp{to{transform:rotate(360deg)}}
 .gold{animation:shim 10s ease-in-out infinite}
-@keyframes shim{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+@keyframes shim{0%,100%{opacity:.7}50%{opacity:.92}}
 .sw1{animation:fly1 46s linear infinite}
 @keyframes fly1{0%{transform:translate(-140px,120px) rotate(-12deg);opacity:0}9%{opacity:.95}88%{opacity:.95}100%{transform:translate(1560px,-60px) rotate(-4deg);opacity:0}}
 .sw2{animation:fly2 64s linear infinite}
 @keyframes fly2{0%{transform:translate(1540px,520px) rotate(8deg);opacity:0}10%{opacity:.9}86%{opacity:.9}100%{transform:translate(-160px,330px) rotate(14deg);opacity:0}}
-.bloom{animation:sway 21s ease-in-out infinite alternate}
+.bloom{animation:sway 21s ease-in-out infinite alternate;will-change:transform}
 @keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1.1deg)}}
 .dust{animation:tw 8s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.9;transform:translateY(-13px)}}

@@ -3,6 +3,15 @@
    Palette and type live here. Hero motion lives in css/hero.css.
    ========================================================================== */
 
+@font-face{
+  font-family:'Cormorant fallback';
+  src:local('Georgia'),local('Times New Roman');
+  size-adjust:88%;
+  ascent-override:94%;
+  descent-override:24%;
+  line-gap-override:0%;
+}
+
 :root{
   --ink:#160F0C;
   --ink-2:#1E1512;
@@ -14,7 +23,7 @@
   --line:#3A2E24;
   --red:#B4302A;
 
-  --serif:'Cormorant Garamond', Georgia, serif;
+  --serif:'Cormorant Garamond', 'Cormorant fallback', Georgia, serif;
   --sans:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --han:'Noto Serif SC', serif;
 
@@ -61,7 +70,7 @@ a:hover{color:var(--gold-lt)}
 
 .btn-text{
   display:inline-block;font-size:14px;letter-spacing:.07em;
-  border-bottom:1px solid var(--line);padding-bottom:4px;
+  border-bottom:1px solid var(--dim);padding-bottom:4px;
 }
 
 /* --------------------------------------------------------- sections */
@@ -136,6 +145,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 
 /* --------------------------------------------------------- work */
 .case{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-top:48px;align-items:start}
+.case > div{max-width:64ch}
 .case h3{font-size:30px;margin-bottom:6px}
 .case .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
 .case p{color:var(--muted);font-size:15px}
@@ -147,7 +157,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .form{display:grid;gap:18px;max-width:520px;margin-top:40px}
 .form label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .form input,.form textarea{
-  width:100%;background:var(--ink-2);border:1px solid var(--line);
+  width:100%;background:var(--ink-2);border:1px solid var(--dim);
   color:var(--cream);font:inherit;font-size:15px;padding:13px 15px;border-radius:0;
 }
 .form textarea{min-height:140px;resize:vertical}

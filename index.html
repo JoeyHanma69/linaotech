@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linao Tech — Web Developer in Melbourne | Custom Websites from $500</title>
-<meta name="description" content="Melbourne web developer building custom websites and web apps for small businesses. Fixed price, bilingual (English and Chinese), live in two weeks. Built from scratch, not from a template.">
+<title>Web Developer Melbourne | Linao Tech — Custom Sites from $500</title>
+<meta name="description" content="Melbourne web developer building custom websites and web apps for small businesses. Fixed price, live in two weeks, built from scratch, not from a template.">
 <link rel="canonical" href="https://linaotech.com.au/">
 
 <meta property="og:type" content="website">
@@ -24,7 +24,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
+      media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/hero.css">
 </head>
@@ -56,11 +58,11 @@
           <stop offset="1" stop-color="#6B1711"/>
         </radialGradient>
         <filter id="brush2">
-          <feTurbulence type="fractalNoise" baseFrequency="0.005 0.045" numOctaves="5" seed="23"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.005 0.045" numOctaves="2" seed="23"/>
           <feColorMatrix type="saturate" values="0"/>
         </filter>
         <filter id="spk">
-          <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="1"/>
           <feColorMatrix type="saturate" values="0"/>
         </filter>
 
@@ -334,8 +336,8 @@
   <div class="hero-body">
     <div class="wrap">
       <div class="inner">
-        <h1>Software and websites, built with care.</h1>
-        <p>Melbourne web developer. Custom-built, bilingual, fixed price. Built from scratch, finished properly, delivered on the day I said.</p>
+        <h1>Web developer in Melbourne, building websites with care.</h1>
+        <p>Custom websites and web apps for small businesses. Fixed price, built from scratch, finished properly, delivered on the day I said.</p>
         <div class="cta">
           <a class="btn" href="#contact">Start a project</a>
           <a class="btn-text" href="#work">See recent work</a>
@@ -345,12 +347,12 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <section id="services">
     <div class="wrap">
       <p class="eyebrow" lang="zh-Hans">服务</p>
-      <h2 class="h2">What I build</h2>
+      <h2 class="h2">Small business websites, Melbourne</h2>
       <p class="lede">Websites and web apps for small businesses around Melbourne. Fixed price agreed before I start, and a date I stick to.</p>
 
       <div class="tiers">
@@ -408,11 +410,6 @@
           <p>A tutor needed prospective students — mostly parents and adult beginners — to know what learning with her felt like before booking. A page of text was never going to answer that.</p>
           <p>So the site lets you hear Mandarin before you book. Click any phrase and it is spoken aloud through the browser's own speech engine, which means new phrases can be added by typing them rather than recording them. A five-question quiz turns a brochure page into something people spend a minute on. The contact form runs on a serverless function with two layers of spam protection.</p>
           <div class="stack"><span>JavaScript</span><span>Web Speech API</span><span>Serverless</span><span>No framework</span></div>
-        </div>
-        <div>
-          <h3>[Next project]</h3>
-          <p class="meta">[Client type]</p>
-          <p>[What they needed, what you built, and one number showing what it did for them. Ask the client for that number — it is worth more than everything else on this page.]</p>
         </div>
       </div>
     </div>
@@ -489,9 +486,8 @@
 
 <footer>
   <div class="wrap foot">
-    <p>Linao Tech · ABN [YOUR ABN] · Melbourne, VIC</p>
-    <p><a href="mailto:[your email]">[your email]</a></p>
-  </div>
+    <p>Linao Tech · Melbourne, VIC</p>
+      </div>
 </footer>
 
 <script src="/js/main.js" defer></script>
@@ -508,7 +504,6 @@
       "description": "Custom websites and web apps for small businesses in Melbourne. Fixed price, built from scratch, live in two weeks.",
       "url": "https://linaotech.com.au/",
       "image": "https://linaotech.com.au/assets/og.jpg",
-      "email": "[your email]",
       "founder": { "@id": "https://linaotech.com.au/#joseph" },
       "areaServed": [
         { "@type": "City", "name": "Melbourne" },
@@ -529,7 +524,7 @@
           {
             "@type": "Offer",
             "itemOffered": { "@type": "Service", "name": "One-page website", "description": "A single page: mobile-friendly, contact form, map, opening hours. Live in one week." },
-            "priceCurrency": "AUD", "price": "500", "priceSpecification": { "@type": "PriceSpecification", "maxPrice": "500", "priceCurrency": "AUD" }
+            "priceCurrency": "AUD", "price": "500", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "300", "maxPrice": "500", "priceCurrency": "AUD" }
           },
           {
             "@type": "Offer",
