@@ -1,0 +1,10 @@
+{
+  "name": "linaotech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Linao Tech — Melbourne web developer. Static site with one serverless contact endpoint.",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "vercel --prod"
+  }
+}
