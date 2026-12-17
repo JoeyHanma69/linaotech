@@ -33,6 +33,12 @@
 
 *,*::before,*::after{box-sizing:border-box}
 
+/* No image may ever be wider than the thing holding it. Without this a
+   grid column inherits the image's intrinsic width as its minimum and
+   the whole row blows out. */
+img,svg,video{max-width:100%}
+img,video{height:auto}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -145,7 +151,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 
 /* --------------------------------------------------------- work */
 .case{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-top:48px;align-items:start}
-.case > div{max-width:64ch}
+.case > div{max-width:64ch;min-width:0}
 .case .shot{display:block;margin-bottom:24px;border:1px solid var(--line);background:var(--ink-2);overflow:hidden}
 .case .shot img{width:100%;height:auto;display:block;filter:saturate(.95);transition:transform .5s ease,filter .5s ease}
 .case .shot:hover img,.case .shot:focus-visible img{transform:scale(1.03);filter:saturate(1)}
