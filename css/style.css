@@ -146,6 +146,12 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 /* --------------------------------------------------------- work */
 .case{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-top:48px;align-items:start}
 .case > div{max-width:64ch}
+.case .shot{display:block;margin-bottom:24px;border:1px solid var(--line);background:var(--ink-2);overflow:hidden}
+.case .shot img{width:100%;height:auto;display:block;filter:saturate(.95);transition:transform .5s ease,filter .5s ease}
+.case .shot:hover img,.case .shot:focus-visible img{transform:scale(1.03);filter:saturate(1)}
+.case .visit{margin-top:20px}
+.case .visit a{font-size:14px;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid var(--dim);padding-bottom:3px}
+.case .visit a:hover{color:var(--gold-lt)}
 .case h3{font-size:30px;margin-bottom:6px}
 .case .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
 .case p{color:var(--muted);font-size:15px}
