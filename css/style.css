@@ -167,7 +167,7 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .cases .shot:hover img,
 .cases .shot:focus-visible img{transform:scale(1.02);filter:saturate(1)}
 
-.case-text{min-width:0;padding:clamp(28px,3vw,44px) var(--pad) 0}
+.case-text{min-width:0;padding:26px var(--pad) 0}
 .case-text > p,.case-text .stack{max-width:60ch}
 .case-text h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:6px}
 .case-text .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
