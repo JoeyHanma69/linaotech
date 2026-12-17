@@ -38,3 +38,11 @@
 .lf{opacity:0;animation:drift 24s linear infinite}
 @keyframes drift{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.75}100%{transform:translate(-90px,620px) rotate(420deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.u1,.u2,.gold,.sw1,.sw2,.bloom,.dust,.glow,.pet,.smk,.smkw,.wgL,.wgR,.b1,.b2,.b3,.lf{animation:none}.sw1{transform:translate(700px,40px)}.sw2{opacity:0}.dust{opacity:.5}.smk{opacity:.5}.b1{transform:translate(360px,470px)}.b2{transform:translate(980px,360px)}.b3{opacity:0}.lf{opacity:0}}
+
+/* Gold leaf catching the light. Four layers rather than one animation per
+   flake: same shimmer, four composited layers instead of two hundred. */
+.fk{animation:foilglint 11s ease-in-out infinite}
+.fk2{animation-duration:8s;animation-delay:-3s}
+.fk3{animation-duration:15s;animation-delay:-7s}
+.fk4{animation-duration:6.5s;animation-delay:-2s}
+@keyframes foilglint{0%,100%{opacity:.3}45%{opacity:1}}
