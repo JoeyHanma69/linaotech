@@ -403,37 +403,39 @@
     <div class="wrap">
       <p class="eyebrow" lang="zh-Hans">作品</p>
       <h2 class="h2">Recent work</h2>
-      <div class="case">
-        <div>
-          <a class="shot" href="https://www.qemandarin.com.au/" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="/assets/qemandarin.webp" type="image/webp">
-              <img src="/assets/qemandarin.jpg" width="1120" height="700" loading="lazy" decoding="async"
-                   alt="The Quick &amp; Easy Mandarin homepage: a deep red hero reading Learn Mandarin Easily in Melbourne, with a tutor photo and a trial booking button">
-            </picture>
-          </a>
-          <h3>Quick &amp; Easy Mandarin</h3>
+    </div>
+
+    <div class="cases">
+      <a class="shot" href="https://www.qemandarin.com.au/" target="_blank" rel="noopener">
+        <picture>
+          <source srcset="/assets/qemandarin.webp" type="image/webp">
+          <img src="/assets/qemandarin.jpg" width="1120" height="700" loading="lazy" decoding="async"
+               alt="The Quick &amp; Easy Mandarin homepage: a deep red hero reading Learn Mandarin Easily in Melbourne, with a tutor photo and a trial booking button">
+        </picture>
+      </a>
+      <a class="shot" href="https://www.sbwholdings.com.au/" target="_blank" rel="noopener">
+        <picture>
+          <source srcset="/assets/sbwholdings.webp" type="image/webp">
+          <img src="/assets/sbwholdings.jpg" width="1120" height="700" loading="lazy" decoding="async"
+               alt="The SBW Holdings storefront: a cream hero reading Beverage Supply, Without the Hassle, with sign-in and trade account links">
+        </picture>
+      </a>
+
+      <div class="case-text">
+        <h3>Quick &amp; Easy Mandarin</h3>
           <p class="meta">Melbourne Mandarin tutoring</p>
           <p>A tutor needed prospective students — mostly parents and adult beginners — to know what learning with her felt like before booking. A page of text was never going to answer that.</p>
           <p>So the site lets you hear Mandarin before you book. Click any phrase and it is spoken aloud through the browser's own speech engine, which means new phrases can be added by typing them rather than recording them. A five-question quiz turns a brochure page into something people spend a minute on. The contact form runs on a serverless function with two layers of spam protection.</p>
           <div class="stack"><span>JavaScript</span><span>Web Speech API</span><span>Serverless</span><span>No framework</span></div>
           <p class="visit"><a href="https://www.qemandarin.com.au/" target="_blank" rel="noopener">qemandarin.com.au &rarr;</a></p>
-        </div>
-        <div>
-          <a class="shot" href="https://www.sbwholdings.com.au/" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="/assets/sbwholdings.webp" type="image/webp">
-              <img src="/assets/sbwholdings.jpg" width="1120" height="700" loading="lazy" decoding="async"
-                   alt="The SBW Holdings storefront: a cream hero reading Beverage Supply, Without the Hassle, with sign-in and trade account links">
-            </picture>
-          </a>
-          <h3>SBW Holdings</h3>
+      </div>
+      <div class="case-text">
+        <h3>SBW Holdings</h3>
           <p class="meta">Melbourne beverage wholesaler</p>
           <p>A wholesaler selling to venues rather than to the public. Their trade customers expected to order now and settle later, the way they always had with a rep and an invoice. Shopify checkout wants payment at checkout, so orders were stopping at the last step &mdash; and the ones that did come through were being chased by hand.</p>
           <p>I implemented a seven-day ordering system inside their existing Shopify billing. A customer can pay at checkout as normal, or place the order unpaid against a seven-day deadline, which is then tracked and chased through their own admin instead of a spreadsheet. I prototyped it first as a Node and TypeScript service, then rebuilt it on Shopify&rsquo;s native automation once it was clear the custom backend meant a server and a monthly bill they did not need. Same result, nothing extra to maintain.</p>
           <div class="stack"><span>Shopify</span><span>Node.js</span><span>TypeScript</span><span>Shopify Flow</span></div>
           <p class="visit"><a href="https://www.sbwholdings.com.au/" target="_blank" rel="noopener">sbwholdings.com.au &rarr;</a></p>
-        </div>
       </div>
     </div>
   </section>
