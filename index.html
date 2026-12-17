@@ -11,9 +11,16 @@
 <meta property="og:url" content="https://linaotech.com.au/">
 <meta property="og:title" content="Linao Tech — Web Developer in Melbourne">
 <meta property="og:description" content="Custom websites for small businesses. Fixed price, live in two weeks.">
-<meta property="og:image" content="https://linaotech.com.au/assets/og.png">
+<meta property="og:image" content="https://linaotech.com.au/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linao Tech — Joseph Linao, web developer in Melbourne">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="Linao Tech">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#160F0C">
+<link rel="alternate" hreflang="en-au" href="https://linaotech.com.au/">
+<link rel="alternate" hreflang="x-default" href="https://linaotech.com.au/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -318,8 +325,8 @@
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#work">Work</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a class="zh" href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       </div>
     </nav>
   </div>
@@ -411,6 +418,40 @@
     </div>
   </section>
 
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow" lang="zh-Hans">关于</p>
+      <h2 class="h2">Who you&rsquo;d be working with</h2>
+
+      <div class="about">
+        <div class="about-text">
+          <p>I&rsquo;m Joseph Linao &mdash; Joey. I build websites and web apps, from Melbourne.</p>
+          <p>Computer Science at Swinburne, finished 2025. I&rsquo;m now doing a Masters in Artificial Intelligence at La Trobe while running Linao Tech. Before that I spent a year inside a Melbourne tour operator building things they actually use every day: a customer database, data pipelines between systems that weren&rsquo;t designed to talk, and a tool that sorted incoming guest messages so the team stopped drowning in them.</p>
+          <p>What that means for you is simple. You are not hiring an agency that passes the job to someone else. You talk to the person writing the code, and the code gets written rather than assembled from parts.</p>
+          <p>Small enough to care about your project. Experienced enough to finish it.</p>
+        </div>
+
+        <div class="about-pics">
+          <figure>
+            <picture>
+              <source srcset="/assets/joey-portrait.webp" type="image/webp">
+              <img src="/assets/joey-portrait.jpg" width="760" height="950" loading="lazy" decoding="async"
+                   alt="Joseph Linao, web developer, at La Trobe University in Melbourne">
+            </picture>
+          </figure>
+          <figure>
+            <picture>
+              <source srcset="/assets/joey-graduation.webp" type="image/webp">
+              <img src="/assets/joey-graduation.jpg" width="760" height="560" loading="lazy" decoding="async"
+                   alt="Joseph Linao graduating in Computer Science from Swinburne University of Technology">
+            </picture>
+            <figcaption>Computer Science, Swinburne University of Technology</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <p class="eyebrow" lang="zh-Hans">联系</p>
@@ -458,20 +499,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Linao Tech",
-  "description": "Custom websites and web apps for small businesses in Melbourne.",
-  "url": "https://linaotech.com.au/",
-  "areaServed": { "@type": "City", "name": "Melbourne" },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Melbourne",
-    "addressRegion": "VIC",
-    "addressCountry": "AU"
-  },
-  "knowsLanguage": ["en", "zh"],
-  "priceRange": "$$",
-  "founder": { "@type": "Person", "name": "Joseph Linao" }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://linaotech.com.au/#business",
+      "name": "Linao Tech",
+      "alternateName": "Linao Tech Web Development",
+      "description": "Custom websites and web apps for small businesses in Melbourne. Fixed price, built from scratch, live in two weeks.",
+      "url": "https://linaotech.com.au/",
+      "image": "https://linaotech.com.au/assets/og.jpg",
+      "email": "[your email]",
+      "founder": { "@id": "https://linaotech.com.au/#joseph" },
+      "areaServed": [
+        { "@type": "City", "name": "Melbourne" },
+        { "@type": "State", "name": "Victoria" }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Melbourne",
+        "addressRegion": "VIC",
+        "addressCountry": "AU"
+      },
+      "knowsLanguage": ["en"],
+      "priceRange": "$$",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Web development services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "One-page website", "description": "A single page: mobile-friendly, contact form, map, opening hours. Live in one week." },
+            "priceCurrency": "AUD", "price": "500", "priceSpecification": { "@type": "PriceSpecification", "maxPrice": "500", "priceCurrency": "AUD" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Starter website", "description": "Up to five pages with gallery, about page and basic SEO. Live in two weeks." },
+            "priceCurrency": "AUD", "price": "500",
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": "500", "maxPrice": "1000", "priceCurrency": "AUD" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Business website", "description": "Up to twelve pages with blog, booking enquiries and analytics. Live in three weeks." },
+            "priceCurrency": "AUD", "price": "1000",
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": "1000", "maxPrice": "1500", "priceCurrency": "AUD" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Custom web application", "description": "Booking systems, customer portals and dashboards. Live in four to six weeks." },
+            "priceCurrency": "AUD", "price": "2000",
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": "2000", "maxPrice": "2500", "priceCurrency": "AUD" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://linaotech.com.au/#joseph",
+      "name": "Joseph Linao",
+      "alternateName": "Joey Linao",
+      "jobTitle": "Web Developer",
+      "image": "https://linaotech.com.au/assets/joey-portrait.jpg",
+      "worksFor": { "@id": "https://linaotech.com.au/#business" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Swinburne University of Technology" },
+      "homeLocation": { "@type": "Place", "name": "Melbourne, Victoria, Australia" },
+      "sameAs": ["https://github.com/JoeyHanma69"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://linaotech.com.au/#website",
+      "url": "https://linaotech.com.au/",
+      "name": "Linao Tech",
+      "inLanguage": "en-AU",
+      "publisher": { "@id": "https://linaotech.com.au/#business" }
+    }
+  ]
 }
 </script>
 
