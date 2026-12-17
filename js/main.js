@@ -87,3 +87,38 @@
     if (e.target.closest('a')) setOpen(false);
   });
 })();
+
+/* Reveal on scroll. The hidden state is switched on from here, never
+   from the stylesheet, so a failure leaves the content visible
+   rather than blank. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var targets = document.querySelectorAll(
+    'section .eyebrow, section .h2, section .lede, .tier, .step, ' +
+    '.menu-col, .cases .shot, .case-text, .about-text, .about-pics figure, .form'
+  );
+  if (!targets.length) return;
+
+  document.documentElement.classList.add('reveal-on');
+  for (var i = 0; i < targets.length; i++) targets[i].classList.add('rv');
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  targets.forEach(function (t) { io.observe(t); });
+
+  /* Anything already on screen at load should not wait for a scroll. */
+  requestAnimationFrame(function () {
+    targets.forEach(function (t) {
+      var b = t.getBoundingClientRect();
+      if (b.top < window.innerHeight && b.bottom > 0) { t.classList.add('in'); io.unobserve(t); }
+    });
+  });
+})();

@@ -280,3 +280,56 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(
   .about-pics{grid-template-columns:1fr 1fr;align-items:start}
   .about-pics figure:last-child img{aspect-ratio:760/560;object-fit:cover}
 }
+
+/* ===========================================================
+   Section atmosphere and scroll reveals
+   =========================================================== */
+
+/* The flat sections get a faint off-centre glow, alternating side to
+   side, so the page has light falling across it instead of five
+   identical slabs. Pure gradients - no image, no extra request. */
+#services,#process,#work,#about,#contact{position:relative;isolation:isolate}
+#services::before,#process::before,#work::before,#about::before,#contact::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(70% 55% at var(--gx,20%) 0%, rgba(201,162,39,.055), transparent 62%),
+    radial-gradient(55% 45% at var(--gx2,88%) 100%, rgba(180,48,42,.045), transparent 60%);
+}
+#process::before{--gx:82%;--gx2:12%}
+#about::before{--gx:78%;--gx2:18%}
+
+/* A rule that fades out at both ends with a little gold in the middle,
+   instead of a hard 1px line edge to edge. */
+section{border-top:0}
+section::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line) 18%,rgba(201,162,39,.45) 50%,var(--line) 82%,transparent);
+}
+
+/* Price tiers respond to the pointer. Cheap, and it makes the grid
+   feel like something rather than a table. */
+.tier{transition:background .3s ease,transform .3s ease;position:relative}
+.tier::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.tier:hover{background:#1C1410;transform:translateY(-3px)}
+.tier:hover::before{transform:scaleX(1)}
+
+/* ---- reveals on scroll ------------------------------------------
+   JS adds .reveal-on to <html> and .rv to each target. Nothing is
+   hidden unless that has happened, so if the script fails, is
+   blocked, or the browser is old, every word is still on the page.
+   An opacity-0 default in plain CSS risks a blank site; this cannot.
+   Plays once and stays put - scrubbed reveals that fade back out
+   when you scroll up are irritating to read against. */
+@keyframes rv-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal-on .rv{opacity:0}
+  .reveal-on .rv.in{animation:rv-rise .7s cubic-bezier(.22,.61,.36,1) both}
+  .reveal-on .rv.in:nth-child(2){animation-delay:.08s}
+  .reveal-on .rv.in:nth-child(3){animation-delay:.16s}
+  .reveal-on .rv.in:nth-child(4){animation-delay:.24s}
+}
