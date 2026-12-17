@@ -33,6 +33,12 @@
 
 *,*::before,*::after{box-sizing:border-box}
 
+/* No image may ever be wider than the thing holding it. Without this a
+   grid column inherits the image's intrinsic width as its minimum and
+   the whole row blows out. */
+img,svg,video{max-width:100%}
+img,video{height:auto}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -144,14 +150,40 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .step p{font-size:15px;color:var(--muted)}
 
 /* --------------------------------------------------------- work */
-.case{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-top:48px;align-items:start}
-.case > div{max-width:64ch}
-.case h3{font-size:30px;margin-bottom:6px}
-.case .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
-.case p{color:var(--muted);font-size:15px}
-.case p + p{margin-top:14px}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .stack span{font-size:12px;letter-spacing:.08em;border:1px solid var(--line);padding:6px 12px;color:var(--dim)}
+
+/* Recent work: the two previews run edge to edge as one band, with each
+   case study's text in the column underneath it. One grid holds all four
+   children, so on mobile `order` can interleave them back into
+   image, text, image, text. .cases is a direct child of <section>, which
+   is already full width - no 100vw, which overflows by the scrollbar. */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(32px,4vw,56px)}
+.cases .shot{display:block;overflow:hidden;background:var(--ink-2)}
+.cases .shot img{
+  width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  filter:saturate(.95);transition:transform .6s ease,filter .6s ease;
+}
+.cases .shot:hover img,
+.cases .shot:focus-visible img{transform:scale(1.02);filter:saturate(1)}
+
+.case-text{min-width:0;padding:26px var(--pad) 0}
+.case-text > p,.case-text .stack{max-width:60ch}
+.case-text h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:6px}
+.case-text .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+.case-text p{color:var(--muted);font-size:15px}
+.case-text p + p{margin-top:14px}
+.case-text .visit{margin-top:20px}
+.case-text .visit a{font-size:14px;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid var(--dim);padding-bottom:3px}
+.case-text .visit a:hover{color:var(--gold-lt)}
+
+@media (max-width:820px){
+  .cases{grid-template-columns:1fr}
+  .cases > *:nth-child(1){order:1}
+  .cases > *:nth-child(3){order:2}
+  .cases > *:nth-child(2){order:3;margin-top:48px}
+  .cases > *:nth-child(4){order:4}
+}
 
 /* --------------------------------------------------------- contact */
 .form{display:grid;gap:18px;max-width:520px;margin-top:40px}

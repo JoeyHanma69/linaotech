@@ -85,3 +85,12 @@ Raise `MIN_FILL_MS` in `api/contact.js` if junk gets through.
 
 **Chinese version.** The nav links to `/zh/`, which doesn't exist yet. Either
 build it or remove the link — a dead nav item is worse than no nav item.
+
+## Changing the CSS or JS
+
+`index.html` links them with a version string: `/css/style.css?v=4`.
+Bump that number in all three links whenever you change `css/style.css`,
+`css/hero.css` or `js/main.js`. A new URL is a new cache entry, so every
+browser fetches the new file instead of serving whatever it already has.
+Without it, a returning visitor can run your new HTML against your old
+stylesheet, which breaks the layout in ways that look random.
