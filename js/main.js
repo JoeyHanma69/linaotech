@@ -60,3 +60,30 @@
       });
   });
 })();
+
+/* Services dropdown. Click to open, not hover - hover menus are
+   unusable on touch and hostile to anyone using a keyboard. */
+(function () {
+  var btn = document.getElementById('svc-btn');
+  var menu = document.getElementById('svc-menu');
+  if (!btn || !menu) return;
+
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', function (e) {
+    if (menu.hidden) return;
+    if (!menu.contains(e.target) && e.target !== btn) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+})();

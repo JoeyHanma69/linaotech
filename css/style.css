@@ -60,6 +60,10 @@ a:hover{color:var(--gold-lt)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+/* .hero is a column flex container, and `margin:0 auto` on a flex item
+   cancels the default stretch, so .wrap was sizing to its content and
+   the nav sat bunched in the middle, out of line with the hero text. */
+.hero > .wrap,.hero-body > .wrap{width:100%}
 
 .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 20px;z-index:99}
 .skip:focus{left:0}
@@ -103,6 +107,50 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 .nav-links{display:flex;gap:clamp(16px,3vw,32px);font-size:13px;letter-spacing:.06em;flex-wrap:wrap}
 .nav-links .zh{font-family:var(--han)}
 
+.nav-phone{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:15px;letter-spacing:.04em;color:var(--gold);
+  border:1px solid var(--line);padding:9px 18px;white-space:nowrap;
+  transition:border-color .2s,color .2s;
+}
+.nav-phone:hover{color:var(--gold-lt);border-color:var(--dim)}
+.nav-phone-ico{font-size:14px}
+
+/* services dropdown */
+.has-menu{position:static;display:flex}
+.nav-btn{
+  background:none;border:0;padding:0;cursor:pointer;font:inherit;
+  font-size:13px;letter-spacing:.06em;color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;transition:color .2s;
+}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{color:var(--gold-lt)}
+.nav-btn .chev{font-size:10px;transition:transform .2s}
+.nav-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.dropdown{
+  position:absolute;top:calc(100% + 16px);left:0;right:0;
+  background:#1A120F;border:1px solid var(--line);
+  padding:clamp(24px,3vw,38px);z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:30px clamp(24px,3vw,44px);
+}
+.dropdown[hidden]{display:none}
+.dd-col .menu-h{margin-bottom:14px}
+.dd-col ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.dd-col li{font-size:13px;line-height:1.5;color:var(--dim)}
+.dd-col li strong{display:block;font-weight:500;color:var(--cream);font-size:14px;margin-bottom:2px}
+.dd-all{
+  grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
+  font-size:13px;letter-spacing:.06em;color:var(--gold);
+}
+.dd-all:hover{color:var(--gold-lt)}
+@media (max-width:900px){
+  .dropdown{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .dropdown{grid-template-columns:1fr;max-height:70vh;overflow-y:auto}
+  .nav-phone{order:-1}
+}
+
 /* --------------------------------------------------------- hero */
 .hero{position:relative;min-height:min(900px,100svh);overflow:hidden;display:flex;flex-direction:column}
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
@@ -122,9 +170,9 @@ section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
 }
 
 .hero-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:clamp(56px,12vh,150px) 0}
-.hero-body .inner{max-width:540px}
+.hero-body .inner{max-width:660px}
 .hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.08}
-.hero p{margin-top:24px;font-size:16px;line-height:1.8;color:var(--muted);max-width:420px}
+.hero p{margin-top:24px;font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}
 .hero .cta{display:flex;align-items:center;gap:28px;margin-top:30px;flex-wrap:wrap}
 
 @media (max-width:720px){

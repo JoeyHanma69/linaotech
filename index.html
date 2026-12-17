@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
       media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/css/style.css?v=4">
-<link rel="stylesheet" href="/css/hero.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=5">
+<link rel="stylesheet" href="/css/hero.css?v=5">
 </head>
 <body>
 
@@ -325,11 +325,50 @@
         <span>LINAO TECH</span>
       </a>
       <div class="nav-links">
-        <a href="#services">Services</a>
+        <div class="has-menu">
+          <button type="button" class="nav-btn" id="svc-btn" aria-expanded="false" aria-controls="svc-menu">
+            Services <span class="chev" aria-hidden="true">&#9662;</span>
+          </button>
+        </div>
         <a href="#process">Process</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-phone" href="tel:+61423239004">
+        <span class="nav-phone-ico" aria-hidden="true">&#9742;</span>
+        <span>0423 239 004</span>
+      </a>
+      <div class="dropdown" id="svc-menu" hidden>
+        <div class="dd-col">
+          <p class="menu-h">Websites</p>
+          <ul>
+            <li><strong>New website</strong> Built for your business from scratch, not a theme with your logo dropped on it.</li>
+            <li><strong>Website rebuild</strong> Replace a tired site without losing the search rankings you already have.</li>
+            <li><strong>Landing page</strong> One page for a campaign, a product or an event.</li>
+          </ul></div>
+        <div class="dd-col">
+          <p class="menu-h">Shopify</p>
+          <ul>
+            <li><strong>Store setup</strong> Products, payments, shipping and a theme that actually looks like your brand.</li>
+            <li><strong>Past the theme</strong> Trade accounts, ordering rules, pay-later terms &mdash; the things a theme cannot do.</li>
+            <li><strong>Fixes</strong> Something in an existing store is broken, slow, or behaving oddly.</li>
+          </ul></div>
+        <div class="dd-col">
+          <p class="menu-h">Web apps</p>
+          <ul>
+            <li><strong>Booking systems</strong> Take bookings without the back-and-forth by email.</li>
+            <li><strong>Customer portals</strong> A login where your customers see their own orders, files or history.</li>
+            <li><strong>Internal tools</strong> The job the spreadsheet is doing badly, done properly.</li>
+          </ul></div>
+        <div class="dd-col">
+          <p class="menu-h">After it launches</p>
+          <ul>
+            <li><strong>Care plan</strong> Hosting, backups, security updates and small changes, $80 a month.</li>
+            <li><strong>On-page SEO</strong> Titles, headings and structure fixed page by page so Google can read it.</li>
+            <li><strong>Google Business Profile</strong> Set up properly so you turn up in the map results for your suburbs.</li>
+          </ul></div>
+        <a class="dd-all" href="#services">All services and prices &rarr;</a>
       </div>
     </nav>
   </div>
@@ -548,11 +587,12 @@
 <footer>
   <div class="wrap foot">
     <p>Linao Tech · ABN 25 260 129 509 · Melbourne, VIC</p>
+      <p><a href="tel:+61423239004">0423 239 004</a></p>
     <p><a href="mailto:linaojoseph3111@gmail.com">linaojoseph3111@gmail.com</a></p>
   </div>
 </footer>
 
-<script src="/js/main.js?v=4" defer></script>
+<script src="/js/main.js?v=5" defer></script>
 
 <script type="application/ld+json">
 {
@@ -567,6 +607,7 @@
       "url": "https://linaotech.vercel.app/",
       "image": "https://linaotech.vercel.app/assets/og.jpg",
       "email": "linaojoseph3111@gmail.com",
+      "telephone": "+61423239004",
       "founder": { "@id": "https://linaotech.vercel.app/#joseph" },
       "areaServed": [
         { "@type": "City", "name": "Melbourne" },
