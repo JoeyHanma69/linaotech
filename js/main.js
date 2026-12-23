@@ -49,7 +49,7 @@
         if (!r.ok) throw new Error(r.data && r.data.error ? r.data.error : 'Send failed');
         form.reset();
         if (started) started.value = String(Date.now());
-        say('Thanks — I’ll come back to you within 24 hours.', 'ok');
+        say('Thanks. I’ll come back to you within 24 hours.', 'ok');
       })
       .catch(function () {
         say('That didn’t send. Email me directly and I’ll pick it up.', 'err');
@@ -88,51 +88,16 @@
   });
 })();
 
-/* Reveal on scroll. The hidden state is switched on from here, never
-   from the stylesheet, so a failure leaves the content visible
-   rather than blank. */
+/* Pause the hero artwork. The button is hidden in the markup and shown
+   here, because without JavaScript it would do nothing. */
 (function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var targets = document.querySelectorAll(
-    'section .eyebrow, section .h2, section .lede, .tier, .step, ' +
-    '.menu-col, .cases .shot, .case-text, .about-text, .about-pics figure, .form'
-  );
-  if (!targets.length) return;
-
-  document.documentElement.classList.add('reveal-on');
-  for (var i = 0; i < targets.length; i++) targets[i].classList.add('rv');
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-  targets.forEach(function (t) { io.observe(t); });
-
-  /* Anything already on screen at load should not wait for a scroll. */
-  requestAnimationFrame(function () {
-    targets.forEach(function (t) {
-      var b = t.getBoundingClientRect();
-      if (b.top < window.innerHeight && b.bottom > 0) { t.classList.add('in'); io.unobserve(t); }
-    });
+  var btn = document.getElementById('art-pause');
+  var hero = document.querySelector('.hero');
+  if (!btn || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var paused = hero.classList.toggle('paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.textContent = paused ? 'Play the artwork' : 'Pause the artwork';
   });
-})();
-
-/* Run the decorative layer only in the section on screen. */
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var secs = document.querySelectorAll('section');
-  if (!secs.length) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      e.target.classList.toggle('fx-on', e.isIntersecting);
-    });
-  }, { rootMargin: '10% 0px 10% 0px' });
-  for (var i = 0; i < secs.length; i++) io.observe(secs[i]);
 })();

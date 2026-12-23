@@ -1,48 +1,21 @@
-/* ==========================================================================
-   Linao Tech — hero motion
-   Umbrellas, peonies, swallows, butterflies, smoke, gold dust.
-   Every animation here is switched off by the reduced-motion block at the
-   bottom of css/style.css, so nothing needs disabling twice.
-   ========================================================================== */
+/* Linao Tech: hero motion.
+   The umbrellas turn, the peonies sway, two butterflies beat their wings in
+   place and a few petals fall. The pause button and the reduced-motion
+   setting both stop all of it. */
 
-.u1{transform-origin:330px 900px;animation:sp 240s linear infinite}
-.u2{transform-origin:1126px 936px;animation:sp 300s linear infinite reverse}
-@keyframes sp{to{transform:rotate(360deg)}}
-.gold{animation:shim 10s ease-in-out infinite}
-@keyframes shim{0%,100%{opacity:.7}50%{opacity:.92}}
-.sw1{animation:fly1 46s linear infinite}
-@keyframes fly1{0%{transform:translate(-140px,120px) rotate(-12deg);opacity:0}9%{opacity:.95}88%{opacity:.95}100%{transform:translate(1560px,-60px) rotate(-4deg);opacity:0}}
-.sw2{animation:fly2 64s linear infinite}
-@keyframes fly2{0%{transform:translate(1540px,520px) rotate(8deg);opacity:0}10%{opacity:.9}86%{opacity:.9}100%{transform:translate(-160px,330px) rotate(14deg);opacity:0}}
-.bloom{animation:sway 21s ease-in-out infinite alternate;will-change:transform}
+.u1{transform-origin:330px 900px;animation:turn 240s linear infinite}
+.u2{transform-origin:1160px 960px;animation:turn 300s linear infinite reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+.bloom{animation:sway 21s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1.1deg)}}
-.dust{animation:tw 8s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.9;transform:translateY(-13px)}}
-.glow{animation:br 19s ease-in-out infinite}
-@keyframes br{0%,100%{opacity:.46}50%{opacity:.8}}
-.pet{opacity:0;animation:fallp 19s linear infinite}
-@keyframes fallp{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translate(70px,660px) rotate(600deg);opacity:0}}
-.smk{animation:rise 28s linear infinite}
-@keyframes rise{0%{transform:translateY(90px);opacity:0}14%{opacity:1}74%{opacity:.55}100%{transform:translateY(-330px);opacity:0}}
-.smkw{animation:waver 11s ease-in-out infinite alternate}
-@keyframes waver{from{transform:translateX(-16px) scaleX(.88)}to{transform:translateX(16px) scaleX(1.18)}}
-.wgL{transform-box:fill-box;transform-origin:right center;animation:flap .85s ease-in-out infinite}
-.wgR{transform-box:fill-box;transform-origin:left center;animation:flap .85s ease-in-out infinite}
-@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.26)}}
-.b1{animation:bf1 38s linear infinite}
-@keyframes bf1{0%{transform:translate(-80px,560px)}25%{transform:translate(340px,430px)}50%{transform:translate(700px,520px)}75%{transform:translate(1080px,380px)}100%{transform:translate(1520px,470px)}}
-.b2{animation:bf2 52s linear infinite}
-@keyframes bf2{0%{transform:translate(1500px,300px)}30%{transform:translate(1020px,420px)}60%{transform:translate(560px,280px)}100%{transform:translate(-90px,400px)}}
-.b3{animation:bf3 44s linear infinite}
-@keyframes bf3{0%{transform:translate(220px,700px)}33%{transform:translate(520px,600px)}66%{transform:translate(880px,690px)}100%{transform:translate(1360px,590px)}}
-.lf{opacity:0;animation:drift 24s linear infinite}
-@keyframes drift{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.75}100%{transform:translate(-90px,620px) rotate(420deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.u1,.u2,.gold,.sw1,.sw2,.bloom,.dust,.glow,.pet,.smk,.smkw,.wgL,.wgR,.b1,.b2,.b3,.lf{animation:none}.sw1{transform:translate(700px,40px)}.sw2{opacity:0}.dust{opacity:.5}.smk{opacity:.5}.b1{transform:translate(360px,470px)}.b2{transform:translate(980px,360px)}.b3{opacity:0}.lf{opacity:0}}
 
-/* Gold leaf catching the light. Four layers rather than one animation per
-   flake: same shimmer, four composited layers instead of two hundred. */
-.fk{animation:foilglint 11s ease-in-out infinite}
-.fk2{animation-duration:8s;animation-delay:-3s}
-.fk3{animation-duration:15s;animation-delay:-7s}
-.fk4{animation-duration:6.5s;animation-delay:-2s}
-@keyframes foilglint{0%,100%{opacity:.3}45%{opacity:1}}
+.wgL,.wgR{transform-box:fill-box;transform-origin:right center;animation:flap 3.2s ease-in-out infinite}
+.wgR{transform-origin:left center}
+@keyframes flap{0%,60%,100%{transform:scaleX(1)}75%{transform:scaleX(.3)}88%{transform:scaleX(.85)}}
+
+.pet{opacity:0;animation:fall 19s linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translate(70px,660px) rotate(600deg);opacity:0}}
+
+.hero.paused :is(.u1,.u2,.bloom,.wgL,.wgR,.pet){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.u1,.u2,.bloom,.wgL,.wgR,.pet{animation:none}}

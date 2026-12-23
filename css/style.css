@@ -1,439 +1,254 @@
-/* ==========================================================================
-   Linao Tech — base styles
-   Palette and type live here. Hero motion lives in css/hero.css.
-   ========================================================================== */
-
-@font-face{
-  font-family:'Cormorant fallback';
-  src:local('Georgia'),local('Times New Roman');
-  size-adjust:88%;
-  ascent-override:94%;
-  descent-override:24%;
-  line-gap-override:0%;
-}
+/* Hallmark · shape: Photographic · genre: atmospheric · theme: brand · redesign: full · job: hire
+ * paper: #160F0C and #F6ECD8 · accent: #C9A227 · display: Gloock · body: Inter · hero: Poster · nav: wordmark, links and the phone number · footer: colophon · signature: 用心打造 in gold, growing out of the peonies
+ * axes: dark/heavy-serif/gold · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, art ran behind the headline and the buttons; moved the mass to the right */
+/* Hallmark · reworded "Freelance web developer in Melbourne, building sites for small businesses." to "Freelance web developer in Melbourne" · 58 wanted a shorter hero line, the rest moved into the sentence below it */
+/* Hallmark · reworded "1,000" "1,500" "2,500" · 63 the price ranges now read "$500 to $1,000" instead of using a dash */
 
 :root{
   --ink:#160F0C;
-  --ink-2:#1E1512;
+  --ink-2:#231813;
   --gold:#C9A227;
   --gold-lt:#E6CE92;
   --cream:#F6ECD8;
   --muted:#C6B79C;
-  --dim:#8C7C66;
-  --line:#3A2E24;
-  --red:#B4302A;
+  --line:#4A3B2E;
+  --red:#9E2820;
+  --red-deep:#7E1D17;
+  --paper-ink:#24160F;
+  --paper-muted:#66503F;
+  --paper-line:#D3C2A3;
+  --error:#FFC9BE;
 
-  --serif:'Cormorant Garamond', 'Cormorant fallback', Georgia, serif;
-  --sans:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --han:'Noto Serif SC', serif;
+  --font-display:Gloock, Georgia, serif;
+  --font-body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-han:'Noto Serif SC', 'Songti SC', SimSun, serif;
 
-  --wrap:1280px;
-  --pad:clamp(20px, 5vw, 56px);
+  --text-display:clamp(2.75rem, 1.4rem + 5.2vw, 5.5rem);
+  --text-section:clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-title:clamp(1.375rem, 1.2rem + .6vw, 1.75rem);
+  --text-lead:clamp(1.125rem, 1.05rem + .3vw, 1.3125rem);
+  --text-sm:.875rem;
+
+  --space-xs:8px;
+  --space-sm:12px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:40px;
+  --space-2xl:64px;
+  --space-3xl:96px;
+  --space-section:clamp(88px, 10vw, 152px);
+
+  --container:1440px;
+  --gutter:clamp(20px, 5vw, 64px);
+
+  /* These follow the ground: .paper and .red set them again. */
+  --fg:var(--cream);
+  --fg-soft:var(--muted);
+  --rule:var(--line);
+  --signal:var(--gold);
 }
 
 *,*::before,*::after{box-sizing:border-box}
+img,svg{max-width:100%}
+img{height:auto;display:block}
 
-/* No image may ever be wider than the thing holding it. Without this a
-   grid column inherits the image's intrinsic width as its minimum and
-   the whole row blows out. */
-img,svg,video{max-width:100%}
-img,video{height:auto}
-
-html{scroll-behavior:smooth}
-
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
-  margin:0;
-  background:var(--ink);
-  color:var(--cream);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.6;
+  margin:0;overflow-x:clip;
+  background:var(--ink);color:var(--fg);
+  font-family:var(--font-body);font-size:1rem;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
+h1,h2,h3{
+  font-family:var(--font-display);font-weight:400;font-synthesis:none;
+  line-height:1.08;letter-spacing:0;margin:0;
+  min-width:0;overflow-wrap:break-word;text-wrap:balance;
+}
+h2{font-size:var(--text-section);max-width:20ch}
+h3{font-size:var(--text-title);line-height:1.2}
+p{margin:0;text-wrap:pretty}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--signal)}
+a:active{opacity:.8}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 
-h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;margin:0}
-p{margin:0}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:0;top:0;z-index:99;background:var(--gold);color:var(--ink);padding:var(--space-sm) var(--space-lg);transform:translateY(-110%)}
+.skip:focus{transform:none}
+.lede{font-size:var(--text-lead);line-height:1.5;color:var(--fg-soft);max-width:44ch;margin-top:var(--space-lg)}
 
-a{color:var(--muted);text-decoration:none;transition:color .2s}
-a:hover{color:var(--gold-lt)}
-
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
-/* .hero is a column flex container, and `margin:0 auto` on a flex item
-   cancels the default stretch, so .wrap was sizing to its content and
-   the nav sat bunched in the middle, out of line with the hero text. */
-.hero > .wrap,.hero-body > .wrap{width:100%}
-
-.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:12px 20px;z-index:99}
-.skip:focus{left:0}
-
-/* --------------------------------------------------------- buttons */
+/* ---- buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:50px;padding:0 34px;
-  background:var(--gold);color:var(--ink);
-  font-size:14px;letter-spacing:.07em;font-weight:500;
-  border:0;cursor:pointer;transition:background .2s;
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--space-xl);
+  background:var(--gold);color:var(--ink);font:500 1rem/1 var(--font-body);
+  border:0;text-decoration:none;cursor:pointer;transition:background-color .2s;
 }
 .btn:hover{background:var(--gold-lt);color:var(--ink)}
+.btn:active{background:var(--cream)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-text{display:inline-flex;align-items:center;min-height:44px}
 
-.btn-text{
-  display:inline-block;font-size:14px;letter-spacing:.07em;
-  border-bottom:1px solid var(--dim);padding-bottom:4px;
+/* ---- grounds */
+.paper,.red{color:var(--fg)}
+.paper{--fg:var(--paper-ink);--fg-soft:var(--paper-muted);--rule:var(--paper-line);--signal:var(--red);background:var(--cream)}
+.red{--fg:var(--cream);--fg-soft:var(--cream);--rule:var(--cream);--signal:var(--gold-lt);background:var(--red-deep)}
+
+/* ---- sections: the Chinese name runs down the margin like the title on a book's spine */
+section{padding-block:var(--space-section)}
+.sec{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:var(--space-2xl)}
+.body{grid-column:2;grid-row:1}
+.spine{
+  grid-column:1;grid-row:1;justify-self:start;
+  font-family:var(--font-han);font-weight:900;font-size:5.25rem;line-height:1.15;
+  writing-mode:vertical-rl;color:var(--signal);user-select:none;
 }
 
-/* --------------------------------------------------------- sections */
-section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
-
-.eyebrow{font-family:var(--han);font-size:19px;letter-spacing:.5em;color:var(--gold);margin-bottom:14px}
-.h2{font-size:clamp(32px,4.4vw,44px)}
-.lede{max-width:540px;color:var(--muted);margin-top:14px}
-.note{font-size:13px;color:var(--dim);margin-top:24px}
-
-/* --------------------------------------------------------- nav */
-.nav{
-  position:relative;z-index:3;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:20px;padding-top:40px;
-}
-.brand{display:flex;align-items:center;gap:13px}
-.brand span{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.15em;color:#F1E6CE}
-.seal-sm{
-  width:28px;height:28px;border:1.6px solid var(--gold);
-  display:grid;place-items:center;
-  font-family:var(--han);font-size:15px;color:var(--gold-lt);
-}
-.nav-links{display:flex;gap:clamp(16px,3vw,32px);font-size:13px;letter-spacing:.06em;flex-wrap:wrap}
-.nav-links .zh{font-family:var(--han)}
-
-.nav-phone{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:15px;letter-spacing:.04em;color:var(--gold);
-  border:1px solid var(--line);padding:9px 18px;white-space:nowrap;
-  transition:border-color .2s,color .2s;
-}
-.nav-phone:hover{color:var(--gold-lt);border-color:var(--dim)}
-.nav-phone-ico{font-size:14px}
-
-/* services dropdown */
-.has-menu{position:static;display:flex}
-.nav-btn{
-  background:none;border:0;padding:0;cursor:pointer;font:inherit;
-  font-size:13px;letter-spacing:.06em;color:var(--muted);
-  display:inline-flex;align-items:center;gap:6px;transition:color .2s;
-}
-.nav-btn:hover,.nav-btn[aria-expanded="true"]{color:var(--gold-lt)}
-.nav-btn .chev{font-size:10px;transition:transform .2s}
+/* ---- nav */
+.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm) var(--space-xl);padding-top:var(--space-lg)}
+.brand{display:flex;align-items:center;gap:var(--space-sm);text-decoration:none}
+.brand > span:last-child{font-family:var(--font-display);font-size:1.25rem;letter-spacing:.06em;white-space:nowrap}
+.seal-sm{width:32px;height:32px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-lt)}
+.nav-links{display:flex;gap:0 var(--space-lg)}
+.nav-links a,.nav-btn{display:inline-flex;align-items:center;min-height:44px;font:400 .9375rem/1 var(--font-body);text-decoration:none;color:var(--cream)}
+.nav-links a:hover,.nav-btn:hover{color:var(--gold-lt)}
+.nav-btn{background:none;border:0;padding:0;gap:var(--space-xs);cursor:pointer}
+.nav-btn:active{color:var(--gold)}
+.nav-btn .chev{font-size:.75rem;transition:transform .2s}
 .nav-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.nav-phone{display:inline-flex;align-items:center;min-height:44px;font-weight:500;white-space:nowrap;color:var(--gold-lt)}
+.has-menu{display:flex}
+
 .dropdown{
-  position:absolute;top:calc(100% + 16px);left:0;right:0;
-  background:#1A120F;border:1px solid var(--line);
-  padding:clamp(24px,3vw,38px);z-index:40;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:30px clamp(24px,3vw,44px);
+  position:absolute;top:calc(100% + var(--space-md));left:0;right:0;z-index:40;
+  background:var(--cream);color:var(--paper-ink);padding:var(--space-xl);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl);
 }
 .dropdown[hidden]{display:none}
-.dd-col .menu-h{margin-bottom:14px}
-.dd-col ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
-.dd-col li{font-size:13px;line-height:1.5;color:var(--dim)}
-.dd-col li strong{display:block;font-weight:500;color:var(--cream);font-size:14px;margin-bottom:2px}
-.dd-all{
-  grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
-  font-size:13px;letter-spacing:.06em;color:var(--gold);
-}
-.dd-all:hover{color:var(--gold-lt)}
-@media (max-width:900px){
-  .dropdown{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:620px){
-  .dropdown{grid-template-columns:1fr;max-height:70vh;overflow-y:auto}
-  .nav-phone{order:-1}
-}
+.menu-h{font-family:var(--font-display);font-size:1.25rem;line-height:1.2;color:var(--red);margin-bottom:var(--space-md)}
+.dd-col ul,.menu ul{display:grid;gap:var(--space-md)}
+.dd-col li,.menu li{font-size:.9375rem;line-height:1.5;color:var(--paper-muted)}
+.dd-col strong,.menu strong{display:block;font-weight:500;color:var(--paper-ink)}
+.dd-all{grid-column:1/-1;justify-self:start;font-weight:500}
+.dd-all:hover{color:var(--red)}
 
-/* --------------------------------------------------------- hero */
-.hero{position:relative;min-height:min(900px,100svh);overflow:hidden;display:flex;flex-direction:column}
+/* ---- hero */
+.hero{position:relative;height:clamp(620px, 100svh, 1080px);overflow:clip;display:flex;flex-direction:column}
+.hero > .wrap,.hero-body > .wrap{width:100%}
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
-
-.hero-mark{
-  position:absolute;right:var(--pad);top:120px;z-index:2;
-  display:flex;align-items:flex-start;gap:16px;
+.hero-front{position:absolute;right:0;bottom:0;height:100%;width:auto;aspect-ratio:1440/900;max-width:none}
+.made text,.made-seal text{font-family:var(--font-han);font-weight:900}
+.made text{font-size:132px}
+.made-seal text{font-size:42px}
+.hero-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding-bottom:var(--space-3xl)}
+.hero .inner{max-width:min(46rem, 60%)}
+.hero h1{font-size:var(--text-display);line-height:1.02;max-width:11ch}
+.hero .inner > p{font-size:var(--text-lead);line-height:1.5;max-width:34ch;margin-top:var(--space-lg)}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-xl);margin-top:var(--space-xl)}
+.pause{
+  position:absolute;right:var(--gutter);bottom:var(--space-md);z-index:3;min-height:44px;padding:0 var(--space-md);
+  background:var(--ink);color:var(--cream);border:0;font:400 var(--text-sm)/1 var(--font-body);cursor:pointer;
 }
-.hero-mark .col{
-  font-family:var(--han);writing-mode:vertical-rl;
-  font-size:20px;letter-spacing:.44em;color:#DCC179;
+.pause:hover{color:var(--gold-lt)}
+.pause:active{color:var(--gold)}
+.pause[hidden]{display:none}
+
+/* ---- services: a price list on paper */
+.tiers{margin-top:var(--space-2xl);border-bottom:1px solid var(--rule)}
+.tier{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:var(--space-sm) var(--space-xl);
+  align-items:baseline;border-top:1px solid var(--rule);padding-block:var(--space-xl);
 }
-.hero-mark .seal{
-  width:40px;height:40px;background:var(--red);
-  display:grid;place-items:center;
-  font-family:var(--han);font-size:22px;color:#F2E6CE;
-}
+.tier .fit{color:var(--fg-soft);margin-top:var(--space-xs);max-width:32ch}
+.tier .price{font-family:var(--font-display);font-size:clamp(1.625rem, 1.2rem + 1.2vw, 2.375rem);line-height:1.1;color:var(--red);text-align:right;font-variant-numeric:lining-nums}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl);margin-top:var(--space-3xl)}
 
-.hero-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:clamp(56px,12vh,150px) 0}
-.hero-body .inner{max-width:660px}
-.hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.08}
-.hero p{margin-top:24px;font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}
-.hero .cta{display:flex;align-items:center;gap:28px;margin-top:30px;flex-wrap:wrap}
+/* ---- process */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl);margin-top:var(--space-2xl)}
+.steps li{counter-increment:step;border-top:1px solid var(--gold);padding-top:var(--space-lg)}
+.steps li::before{content:counter(step, cjk-ideographic);display:block;font:900 4.5rem/1.1 var(--font-han);color:var(--gold);margin-bottom:var(--space-lg)}
+.steps p{color:var(--fg-soft);margin-top:var(--space-sm)}
+#process{padding-bottom:var(--space-3xl)}
 
-@media (max-width:720px){
-  .hero-mark{top:auto;bottom:24px;right:20px}
-  .hero-mark .col{font-size:16px;letter-spacing:.34em}
-}
-
-/* --------------------------------------------------------- services */
-.tiers{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
-  gap:1px;background:var(--line);margin-top:48px;
-}
-.tier{background:var(--ink);padding:34px 28px}
-.tier h3{font-size:24px;margin-bottom:6px}
-.tier .price{font-family:var(--han);font-size:14px;letter-spacing:.1em;color:var(--gold);margin-bottom:18px}
-.tier p{font-size:15px;color:var(--muted)}
-.tier .fit{margin-top:16px;font-size:13px;color:var(--dim);font-style:italic}
-
-/* service menu: what I can do, grouped, under the price tiers */
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px clamp(28px,4vw,56px);margin-top:56px}
-.menu-h{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
-.menu ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.menu li{font-size:14px;line-height:1.6;color:var(--dim)}
-.menu li strong{display:block;font-weight:500;color:var(--cream);font-size:15px;margin-bottom:3px}
-
-/* --------------------------------------------------------- process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;margin-top:48px}
-.step .n{font-family:var(--serif);font-size:38px;color:var(--gold);line-height:1}
-.step h3{font-size:20px;margin:10px 0 8px}
-.step p{font-size:15px;color:var(--muted)}
-
-/* --------------------------------------------------------- work */
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.stack span{font-size:12px;letter-spacing:.08em;border:1px solid var(--line);padding:6px 12px;color:var(--dim)}
-
-/* Recent work: the two previews run edge to edge as one band, with each
-   case study's text in the column underneath it. One grid holds all four
-   children, so on mobile `order` can interleave them back into
-   image, text, image, text. .cases is a direct child of <section>, which
-   is already full width - no 100vw, which overflows by the scrollbar. */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(32px,4vw,56px)}
-.cases .shot{display:block;overflow:hidden;background:var(--ink-2)}
-.cases .shot img{
-  width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top center;
-  filter:saturate(.95);transition:transform .6s ease,filter .6s ease;
-}
-.cases .shot:hover img,
-.cases .shot:focus-visible img{transform:scale(1.02);filter:saturate(1)}
-
-.case-text{min-width:0;padding:26px var(--pad) 0}
-.case-text > p,.case-text .stack{max-width:60ch}
-.case-text h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:6px}
-.case-text .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
-.case-text p{color:var(--muted);font-size:15px}
-.case-text p + p{margin-top:14px}
-.case-text .visit{margin-top:20px}
-.case-text .visit a{font-size:14px;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid var(--dim);padding-bottom:3px}
+/* ---- work */
+#work{background:var(--ink-2)}
+.case{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-xl) var(--space-2xl);align-items:center;margin-top:var(--space-2xl)}
+.case + .case{margin-top:var(--space-3xl)}
+.case.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.case.flip .shot{order:2}
+.shot img{width:100%}
+.case h3{font-size:clamp(1.75rem, 1.4rem + 1vw, 2.375rem)}
+.case .meta{color:var(--gold-lt);margin:var(--space-xs) 0 var(--space-lg)}
+.case-text > p:not(.meta){color:var(--fg-soft);max-width:58ch}
+.case-text > p + p{margin-top:var(--space-md)}
+.case-text .visit a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--cream)}
 .case-text .visit a:hover{color:var(--gold-lt)}
 
-@media (max-width:820px){
-  .cases{grid-template-columns:1fr}
-  .cases > *:nth-child(1){order:1}
-  .cases > *:nth-child(3){order:2}
-  .cases > *:nth-child(2){order:3;margin-top:48px}
-  .cases > *:nth-child(4){order:4}
-}
+/* ---- about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+.about-text p:not(.lede){max-width:56ch;margin-top:var(--space-md)}
+.about .lede{color:var(--fg);margin-bottom:var(--space-lg)}
+.about figure{margin:0}
+.about figure img{width:100%}
+.about .small{width:50%;margin:var(--space-lg) 0 0 auto}
+.about .small img{aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:var(--space-sm)}
 
-/* --------------------------------------------------------- contact */
-.form{display:grid;gap:18px;max-width:520px;margin-top:40px}
-.form label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-.form input,.form textarea{
-  width:100%;background:var(--ink-2);border:1px solid var(--dim);
-  color:var(--cream);font:inherit;font-size:15px;padding:13px 15px;border-radius:0;
+/* ---- contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl)}
+.reach{display:grid;justify-items:start;margin-top:var(--space-xl);font-size:var(--text-lead)}
+.reach a{display:inline-flex;align-items:center;min-height:44px}
+.form{display:grid;gap:var(--space-lg)}
+.form label{display:block;font-weight:500;margin-bottom:var(--space-xs)}
+.form input:not(.hp,[type=hidden]),.form textarea{
+  width:100%;min-height:52px;background:var(--cream);color:var(--paper-ink);border:1px solid var(--cream);
+  font:inherit;padding:var(--space-sm) var(--space-md);border-radius:0;
 }
-.form textarea{min-height:140px;resize:vertical}
-.hp{position:absolute!important;left:-9999px!important}
-
-.form-msg{margin-top:18px;font-size:15px}
+.form textarea{min-height:160px;resize:vertical;display:block}
+.form :is(input,textarea):focus-visible{outline-offset:2px}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
+.form-msg{margin-top:var(--space-md);min-height:1lh}
 .form-msg.ok{color:var(--gold-lt)}
-.form-msg.err{color:#E8897B}
+.form-msg.err{color:var(--error)}
 
-/* --------------------------------------------------------- footer */
-footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(--dim)}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* ---- footer */
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--space-lg) var(--space-xl);align-items:end;padding-block:var(--space-2xl);color:var(--muted)}
+.foot-name{font-family:var(--font-display);font-size:clamp(2.5rem, 2rem + 2.4vw, 4rem);line-height:1;color:var(--cream)}
+.foot a{display:inline-flex;align-items:center;min-height:32px}
+.foot [lang]{font-family:var(--font-han);font-weight:900;color:var(--gold-lt)}
 
-/* --------------------------------------------------------- motion */
+/* ---- narrower screens */
+@media (max-width:1080px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .body{grid-column:1}
+  .spine{position:absolute;top:0;right:var(--gutter);font-size:2.75rem}
+  .body > :is(h2,.lede),.about-text > :is(h2,.lede),.contact :is(h2,.lede){padding-right:var(--space-2xl)}
+  .fly.far{display:none}
+  .menu,.steps,.dropdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about,.contact{grid-template-columns:minmax(0,1fr)}
+  .about-pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-md);align-items:start}
+  .about .small{width:auto;margin:0}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media (max-width:820px){
+  .nav{flex-wrap:wrap}
+  .nav-links{order:3;width:100%;justify-content:space-between;gap:0 var(--space-sm)}
+  .case,.case.flip{grid-template-columns:minmax(0,1fr)}
+  .case.flip .shot{order:0}
+  .tier{grid-template-columns:minmax(0,1fr)}
+  .tier .price{text-align:left;order:-1}
+  .hero-body{align-items:flex-start;padding-top:var(--space-2xl)}
+  .hero .inner{max-width:none}
+  .made,.made-seal,.fly{display:none}
+}
+@media (max-width:560px){
+  .menu,.steps,.dropdown,.foot{grid-template-columns:minmax(0,1fr)}
+  .dropdown{max-height:70svh;overflow-y:auto;padding:var(--space-lg)}
+  .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:var(--space-md)}
+  .steps li::before{grid-row:1 / span 2;font-size:3.25rem;margin:0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  *,*::before,*::after{transition-duration:.001ms!important}
 }
-
-/* --------------------------------------------------------- about */
-.about{display:grid;grid-template-columns:minmax(280px,1fr) minmax(260px,420px);gap:clamp(32px,5vw,64px);margin-top:48px;align-items:start}
-.about-text p{color:var(--muted);font-size:16px;max-width:52ch}
-.about-text p + p{margin-top:16px}
-.about-text p:first-child{color:var(--cream);font-size:19px;font-family:var(--serif);font-weight:400}
-
-.about-pics{display:grid;gap:18px}
-.about-pics figure{margin:0}
-.about-pics img{width:100%;height:auto;display:block;border:1px solid var(--line);filter:saturate(.92)}
-.about-pics figcaption{margin-top:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-
-@media (max-width:820px){
-  .about{grid-template-columns:1fr}
-  .about-pics{grid-template-columns:1fr 1fr;align-items:start}
-  .about-pics figure:last-child img{aspect-ratio:760/560;object-fit:cover}
-}
-
-/* ===========================================================
-   Section atmosphere and scroll reveals
-   =========================================================== */
-
-/* The flat sections get a faint off-centre glow, alternating side to
-   side, so the page has light falling across it instead of five
-   identical slabs. Pure gradients - no image, no extra request. */
-#services,#process,#work,#about,#contact{position:relative;isolation:isolate}
-#services::before,#process::before,#work::before,#about::before,#contact::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(70% 55% at var(--gx,20%) 0%, rgba(201,162,39,.055), transparent 62%),
-    radial-gradient(55% 45% at var(--gx2,88%) 100%, rgba(180,48,42,.045), transparent 60%);
-}
-#process::before{--gx:82%;--gx2:12%}
-#about::before{--gx:78%;--gx2:18%}
-
-/* A rule that fades out at both ends with a little gold in the middle,
-   instead of a hard 1px line edge to edge. */
-section{border-top:0}
-section::after{
-  content:"";position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--line) 18%,rgba(201,162,39,.45) 50%,var(--line) 82%,transparent);
-}
-
-/* Price tiers respond to the pointer. Cheap, and it makes the grid
-   feel like something rather than a table. */
-.tier{transition:background .3s ease,transform .3s ease;position:relative}
-.tier::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:2px;
-  background:var(--gold);transform:scaleX(0);transform-origin:left;
-  transition:transform .35s ease;
-}
-.tier:hover{background:#1C1410;transform:translateY(-3px)}
-.tier:hover::before{transform:scaleX(1)}
-
-/* ---- reveals on scroll ------------------------------------------
-   JS adds .reveal-on to <html> and .rv to each target. Nothing is
-   hidden unless that has happened, so if the script fails, is
-   blocked, or the browser is old, every word is still on the page.
-   An opacity-0 default in plain CSS risks a blank site; this cannot.
-   Plays once and stays put - scrubbed reveals that fade back out
-   when you scroll up are irritating to read against. */
-@keyframes rv-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-
-@media (prefers-reduced-motion:no-preference){
-  .reveal-on .rv{opacity:0}
-  .reveal-on .rv.in{animation:rv-rise .7s cubic-bezier(.22,.61,.36,1) both}
-  .reveal-on .rv.in:nth-child(2){animation-delay:.08s}
-  .reveal-on .rv.in:nth-child(3){animation-delay:.16s}
-  .reveal-on .rv.in:nth-child(4){animation-delay:.24s}
-}
-
-/* ===========================================================
-   Section decoration: watermark character, drifting mist, motes.
-   Everything here is transform/opacity only, so it composites and
-   never touches layout. aria-hidden in the markup, pointer-events
-   none here, and the whole layer sits behind the content.
-   =========================================================== */
-.sec-fx{
-  position:absolute;inset:0;z-index:-1;overflow:hidden;
-  pointer-events:none;user-select:none;
-}
-
-/* The section's own character, very large and very faint, as a seal
-   pressed into the paper behind the words. */
-.sec-fx .han{
-  position:absolute;right:3%;top:50%;
-  font-family:var(--han);font-size:clamp(110px,13vw,210px);line-height:1.05;
-  writing-mode:vertical-rl;white-space:nowrap;   /* one column, like the hero */
-  color:var(--cream);opacity:.03;letter-spacing:.04em;
-  transform:translateY(-50%);
-}
-#process .sec-fx .han,#about .sec-fx .han{right:auto;left:3%}
-@media (max-width:760px){
-  .sec-fx .han{opacity:.022;font-size:clamp(90px,22vw,150px)}
-  .sec-fx .mote{display:none}   /* fewer layers to composite on a phone */
-}
-
-/* A soft band of light that drifts across, so the glow is not static. */
-.sec-fx .mist{
-  position:absolute;left:-30%;top:10%;width:70%;height:80%;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(230,206,146,.055),transparent 70%);
-}
-
-/* A few gold motes, same idea as the dust in the hero. */
-.sec-fx .mote{
-  position:absolute;width:3px;height:3px;border-radius:50%;
-  background:var(--gold-lt);opacity:.18;
-}
-.sec-fx .m1{left:12%;top:22%}
-.sec-fx .m2{left:34%;top:68%}
-.sec-fx .m3{left:58%;top:16%}
-
-/* Only the section you are looking at animates. Off-screen sections are
-   paused, so the browser is never compositing five sets of drifting
-   layers at once. The .fx-on class is toggled by an observer in main.js;
-   without JS nothing here runs at all, which is a fine outcome. */
-@media (prefers-reduced-motion:no-preference){
-  .fx-on .sec-fx .han{animation:han-drift 46s ease-in-out infinite alternate}
-  .fx-on .sec-fx .mist{animation:mist-pan 38s ease-in-out infinite alternate}
-  .fx-on .sec-fx .mote{animation:mote-tw 7s ease-in-out infinite}
-  .sec-fx .m2{animation-duration:9s;animation-delay:-2s}
-  .sec-fx .m3{animation-duration:6s;animation-delay:-4s}
-}
-@keyframes han-drift{from{transform:translateY(-50%) translateX(0) rotate(0)}
-                     to{transform:translateY(-54%) translateX(-18px) rotate(-.6deg)}}
-@keyframes mist-pan{from{transform:translateX(0)}to{transform:translateX(95%)}}
-@keyframes mote-tw{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:.5;transform:translateY(-11px)}}
-
-/* An ink bloom that opens behind each section heading as it arrives. */
-.h2{position:relative}
-.h2::before{
-  content:"";position:absolute;z-index:-1;
-  left:-6%;top:50%;width:min(420px,70%);aspect-ratio:1;
-  transform:translateY(-50%) scale(.6);opacity:0;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(180,48,42,.16),rgba(201,162,39,.05) 45%,transparent 70%);
-  pointer-events:none;
-}
-@media (prefers-reduced-motion:no-preference){
-  .reveal-on .h2.rv.in::before{animation:bloom 1.6s cubic-bezier(.22,.61,.36,1) .15s both}
-}
-@keyframes bloom{from{opacity:0;transform:translateY(-50%) scale(.55)}
-                 to{opacity:1;transform:translateY(-50%) scale(1)}}
-
-/* ===========================================================
-   Ink rail: a brush stroke down the left edge that lays itself
-   down as the page is scrolled. Reading progress, drawn in ink.
-   =========================================================== */
-.ink-rail{
-  position:fixed;left:26px;top:0;width:40px;height:100vh;height:100svh;
-  z-index:4;pointer-events:none;
-}
-.ink-rail .ink{stroke-dasharray:1}
-.ink-rail .wide{opacity:.16}
-.ink-rail .mid{opacity:.55}
-.ink-rail .fine{opacity:.95}
-
-/* Driven by document scroll. scroll() went Baseline on 27 Oct 2026 and
-   runs off the main thread, so this costs nothing per frame. Without
-   support the stroke is simply drawn in full - decoration either way,
-   never a blank or broken state. */
-@supports (animation-timeline: scroll()){
-  @media (prefers-reduced-motion:no-preference){
-    .ink-rail .ink{
-      animation:ink-draw linear both;
-      animation-timeline:scroll(root block);
-    }
-    .ink-rail .mid{animation-range:0% 97%}
-    .ink-rail .wide{animation-range:0% 94%}
-  }
-}
-@keyframes ink-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-
-/* No room for a gutter on a narrow screen, and it would sit over the text. */
-@media (max-width:1100px){.ink-rail{display:none}}
