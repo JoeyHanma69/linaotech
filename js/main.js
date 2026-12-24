@@ -101,3 +101,42 @@
     btn.textContent = paused ? 'Play the artwork' : 'Pause the artwork';
   });
 })();
+
+/* Content rises as you reach it. The hidden state lives behind .rv-on, which
+   is added here and nowhere else, so with JavaScript off or an old browser the
+   page renders fully. Reduced motion skips the whole thing. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var sel = [
+    '.body > h2', '.body > .lede',
+    '.tiers > .tier', '.menu > .menu-col', '.steps > li',
+    '.case', '.about-text', '.about-pics',
+    '.contact > div', '.foot > *'
+  ].join(',');
+
+  var els = document.querySelectorAll(sel);
+  if (!els.length) return;
+
+  document.documentElement.classList.add('rv-on');
+
+  var counts = new WeakMap();
+  Array.prototype.forEach.call(els, function (el) {
+    el.classList.add('rv');
+    var parent = el.parentNode;
+    var n = counts.get(parent) || 0;
+    counts.set(parent, n + 1);
+    if (n) el.style.setProperty('--rv-d', Math.min(n, 5) * 70 + 'ms');
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('rv-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();

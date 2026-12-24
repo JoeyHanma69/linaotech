@@ -73,6 +73,15 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 a:hover{color:var(--signal)}
 a:active{opacity:.8}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---- arrival: content rises as you reach it.
+   The hidden state is added by JS only, so without it nothing is lost. */
+@keyframes rv-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .rv-on .rv{opacity:0}
+  .rv-on .rv.rv-in{animation:rv-rise .62s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--rv-d,0ms)}
+}
 
 .wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 .skip{position:absolute;left:0;top:0;z-index:99;background:var(--gold);color:var(--ink);padding:var(--space-sm) var(--space-lg);transform:translateY(-110%)}
@@ -83,10 +92,11 @@ a:active{opacity:.8}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--space-xl);
   background:var(--gold);color:var(--ink);font:500 1rem/1 var(--font-body);
-  border:0;text-decoration:none;cursor:pointer;transition:background-color .2s;
+  border:0;text-decoration:none;cursor:pointer;
+  transition:background-color .2s,transform .2s,box-shadow .2s;
 }
-.btn:hover{background:var(--gold-lt);color:var(--ink)}
-.btn:active{background:var(--cream)}
+.btn:hover{background:var(--gold-lt);color:var(--ink);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(201,162,39,.55)}
+.btn:active{background:var(--cream);transform:translateY(0);box-shadow:none}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-text{display:inline-flex;align-items:center;min-height:44px}
 
@@ -112,8 +122,13 @@ section[id]{scroll-margin-top:var(--space-lg)}
 .brand > span:last-child{font-family:var(--font-display);font-size:1.25rem;letter-spacing:.06em;white-space:nowrap}
 .seal-sm{width:32px;height:32px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-lt)}
 .nav-links{display:flex;gap:0 var(--space-lg)}
-.nav-links a,.nav-btn{display:inline-flex;align-items:center;min-height:44px;font:400 .9375rem/1 var(--font-body);text-decoration:none;color:var(--cream)}
+.nav-links a,.nav-btn{position:relative;display:inline-flex;align-items:center;min-height:44px;font:400 .9375rem/1 var(--font-body);text-decoration:none;color:var(--cream)}
 .nav-links a:hover,.nav-btn:hover{color:var(--gold-lt)}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(.22,.61,.36,1);
+}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-btn{background:none;border:0;padding:0;gap:var(--space-xs);cursor:pointer}
 .nav-btn:active{color:var(--gold)}
 .nav-btn .chev{font-size:.75rem;transition:transform .2s}
@@ -222,9 +237,12 @@ figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:var(--space-
 .form{display:grid;gap:var(--space-lg)}
 .form label{display:block;font-weight:500;margin-bottom:var(--space-xs)}
 .form input:not(.hp,[type=hidden]),.form textarea{
-  width:100%;min-height:52px;background:var(--cream);color:var(--paper-ink);border:1px solid var(--cream);
+  width:100%;min-height:52px;background:var(--cream);color:var(--paper-ink);
+  border:1px solid rgba(36,22,15,.16);box-shadow:inset 0 1px 2px rgba(36,22,15,.08);
   font:inherit;padding:var(--space-sm) var(--space-md);border-radius:0;
+  transition:border-color .2s,box-shadow .2s;
 }
+.form input:not(.hp,[type=hidden]):hover,.form textarea:hover{border-color:rgba(36,22,15,.34)}
 .form textarea{min-height:160px;resize:vertical;display:block}
 .form :is(input,textarea):focus-visible{outline-offset:2px}
 .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
