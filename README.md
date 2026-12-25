@@ -57,7 +57,7 @@ Redeploy after adding them — env vars are read at build time.
 - [ ] Second project in the Work section, with one real number from the client
 - [ ] Swap `linaotech.com.au` for your domain in the canonical tag, `og:url`,
       the JSON-LD block, `robots.txt` and `sitemap.xml`
-- [ ] Add `assets/og.png` (1200×630) — the preview card when the link is shared
+- [x] `assets/og-card.jpg` (1200×630) — the preview card when the link is shared
 - [ ] Verify the Resend sending domain, or email lands in spam
 - [ ] Submit the sitemap in Google Search Console
 
