@@ -89,3 +89,13 @@ or any file in `js/`. A new URL is a new cache entry, so every
 browser fetches the new file instead of serving whatever it already has.
 Without it, a returning visitor can run your new HTML against your old
 stylesheet, which breaks the layout in ways that look random.
+
+## Policies and privacy
+
+`privacy.html`, `terms.html`, `refunds.html`, `cookies.html` and
+`accessibility.html` describe what the site really does. They say there are
+no cookies, no analytics and nothing loaded from other companies, and the
+Content-Security-Policy in `vercel.json` enforces the last one. If you add
+analytics, a map, a video or an outside font, update the privacy and cookie
+pages first, ask visitors for their choice, and then add it to the policy.
+Fonts are in `assets/fonts` under the SIL Open Font License.

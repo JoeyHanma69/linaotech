@@ -5,6 +5,12 @@
 /* Hallmark · reworded "Freelance web developer in Melbourne, building sites for small businesses." to "Freelance web developer in Melbourne" · 58 wanted a shorter hero line, the rest moved into the sentence below it */
 /* Hallmark · reworded "1,000" "1,500" "2,500" · 63 the price ranges now read "$500 to $1,000" instead of using a dash */
 
+@font-face{font-family:Gloock;font-weight:400;font-display:swap;src:url(/assets/fonts/gloock.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-500.woff2) format("woff2")}
+/* only the characters this site uses */
+@font-face{font-family:'Noto Serif SC';font-weight:900;font-display:swap;src:url(/assets/fonts/noto-serif-sc-900.woff2) format("woff2")}
+
 :root{
   --ink:#061615;
   --ink-2:#0B2422;
@@ -252,16 +258,21 @@ figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:20px}
 .reach a{display:inline-flex;align-items:center;min-height:44px}
 .form{display:grid;gap:var(--space-lg)}
 .form label{display:block;font-weight:500;margin-bottom:var(--space-xs)}
-.form input:not(.hp,[type=hidden]),.form textarea{
+.form input:not(.hp,[type=hidden],[type=checkbox]),.form textarea{
   width:100%;min-height:52px;background:var(--cream);color:var(--paper-ink);
   border:1px solid rgba(12,31,29,.16);box-shadow:inset 0 1px 2px rgba(12,31,29,.08);
   font:inherit;padding:var(--space-sm) var(--space-md);border-radius:0;
   transition:border-color .2s,box-shadow .2s;
 }
-.form input:not(.hp,[type=hidden]):hover,.form textarea:hover{border-color:rgba(12,31,29,.34)}
+.form input:not(.hp,[type=hidden],[type=checkbox]):hover,.form textarea:hover{border-color:rgba(12,31,29,.34)}
 .form textarea{min-height:160px;resize:vertical;display:block}
 .form :is(input,textarea):focus-visible{outline-offset:2px}
 .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
+.hint{font-size:var(--text-sm);color:var(--fg-soft);margin-top:var(--space-xs)}
+.agree{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-sm);align-items:start}
+.agree input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--gold)}
+.form .agree label{font-weight:400;margin:0}
+.form [aria-invalid="true"]{outline:3px solid var(--error);outline-offset:2px}
 .form-msg{margin-top:var(--space-md);min-height:1lh}
 .form-msg.ok{color:var(--gold-lt)}
 .form-msg.err{color:var(--error)}
@@ -271,6 +282,24 @@ figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:20px}
 .foot-name{font-family:var(--font-display);font-size:clamp(2.5rem, 2rem + 2.4vw, 4rem);line-height:1;color:var(--cream)}
 .foot a{display:inline-flex;align-items:center;min-height:32px}
 .foot [lang]{font-family:var(--font-han);font-weight:900;color:var(--gold-lt)}
+
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 var(--space-lg);padding-top:var(--space-md)}
+.foot .legal a{min-height:44px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{font-size:var(--text-sm);color:var(--fg-soft);max-width:72ch;margin-top:var(--space-lg)}
+
+/* ---- policy pages */
+.plain-head{padding-bottom:var(--space-lg)}
+.doc{padding-block:var(--space-2xl) var(--space-3xl)}
+.doc .wrap > *{max-width:68ch}
+.doc h1{font-size:var(--text-section);line-height:1.08}
+.doc .when{color:var(--fg-soft);margin-top:var(--space-sm)}
+.doc .short{font-size:var(--text-lead);line-height:1.5;margin-top:var(--space-lg)}
+.doc h2{font-size:var(--text-title);line-height:1.2;max-width:none;margin-top:var(--space-2xl)}
+.doc h2 + *{margin-top:var(--space-sm)}
+.doc p + p,.doc p + ul,.doc ul + p{margin-top:var(--space-md)}
+.doc strong{font-weight:500}
+.doc ul{list-style:disc;padding-left:1.25em;display:grid;gap:var(--space-xs)}
 
 /* ---- narrower screens */
 @media (max-width:1080px){

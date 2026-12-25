@@ -23,9 +23,17 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    if (!form.checkValidity()) {
-      say('Please fill in your name, email and message.', 'err');
-      form.reportValidity();
+    /* Name every field that needs fixing, mark it, and go to the first. */
+    var missing = Array.prototype.filter.call(form.elements, function (el) {
+      var bad = el.willValidate && !el.checkValidity();
+      if (bad) el.setAttribute('aria-invalid', 'true');
+      else if (el.removeAttribute) el.removeAttribute('aria-invalid');
+      return bad;
+    });
+    if (missing.length) {
+      var words = { name: 'your name', email: 'a valid email address', message: 'what you need', consent: 'the consent box ticked' };
+      say('Still needed: ' + missing.map(function (el) { return words[el.name] || el.name; }).join(', ') + '.', 'err');
+      missing[0].focus();
       return;
     }
 
@@ -49,7 +57,7 @@
         if (!r.ok) throw new Error(r.data && r.data.error ? r.data.error : 'Send failed');
         form.reset();
         if (started) started.value = String(Date.now());
-        say('Thanks. I’ll come back to you within 24 hours.', 'ok');
+        say('Thanks. I usually reply within a day.', 'ok');
         document.dispatchEvent(new CustomEvent('enquiry-sent'));
       })
       .catch(function () {

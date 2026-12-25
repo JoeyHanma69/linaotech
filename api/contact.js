@@ -21,8 +21,18 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
-  const { name, email, phone, message, company, started } = body;
+  let body;
+  try {
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  } catch (e) {
+    return res.status(400).json({ error: 'That did not come through properly.' });
+  }
+  const { company, started, consent } = body;
+  const text = (v) => (typeof v === 'string' ? v.trim() : '');
+  const name = text(body.name).replace(/[\r\n]+/g, ' ');
+  const email = text(body.email);
+  const phone = text(body.phone);
+  const message = text(body.message);
 
   // Trap 1: hidden field. A person never sees it, so it must be empty.
   if (company) return res.status(200).json({ ok: true });
@@ -37,7 +47,10 @@ export default async function handler(req, res) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'That email address does not look right.' });
   }
-  if (String(message).length > 5000) {
+  if (consent !== 'yes') {
+    return res.status(400).json({ error: 'Please tick the consent box.' });
+  }
+  if (message.length > 5000 || name.length > 100 || email.length > 200 || phone.length > 40) {
     return res.status(400).json({ error: 'Message is too long.' });
   }
 
@@ -55,6 +68,7 @@ export default async function handler(req, res) {
     <p><strong>Name:</strong> ${esc(name)}</p>
     <p><strong>Email:</strong> ${esc(email)}</p>
     <p><strong>Phone:</strong> ${esc(phone || '—')}</p>
+    <p><strong>Consent:</strong> ticked, ${new Date().toISOString()}</p>
     <p><strong>Message:</strong></p>
     <p style="white-space:pre-wrap">${esc(message)}</p>
   `;
