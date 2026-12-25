@@ -1,4 +1,4 @@
-# Linao Solutions
+# Linao Tech
 
 Melbourne web developer. Static site, no build step, one serverless endpoint
 for the contact form.
@@ -47,7 +47,7 @@ Then in **Vercel → Settings → Environment Variables** add:
 | --- | --- |
 | `RESEND_API_KEY` | your key from resend.com |
 | `CONTACT_TO` | where enquiries land |
-| `CONTACT_FROM` | a verified sender, e.g. `Linao Solutions <hello@linaotech.com.au>` |
+| `CONTACT_FROM` | a verified sender, e.g. `Linao Tech <hello@linaotech.com.au>` |
 
 Redeploy after adding them — env vars are read at build time.
 

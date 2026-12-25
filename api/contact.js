@@ -4,7 +4,7 @@
  * Set these in Vercel → Settings → Environment Variables:
  *   RESEND_API_KEY   your key from resend.com
  *   CONTACT_TO       where enquiries land, e.g. you@linaotech.com.au
- *   CONTACT_FROM     a verified sender, e.g. "Linao Solutions <hello@linaotech.com.au>"
+ *   CONTACT_FROM     a verified sender, e.g. "Linao Tech <hello@linaotech.com.au>"
  */
 
 const MIN_FILL_MS = 3000; // a human takes longer than this to fill the form

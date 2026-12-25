@@ -1,4 +1,4 @@
-/* Linao Solutions — contact form
+/* Linao Tech — contact form
    Submits over fetch so the visitor stays on the page. If JavaScript is off,
    the form still posts normally to /api/contact. */
 
