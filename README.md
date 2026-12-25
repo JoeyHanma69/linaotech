@@ -66,7 +66,7 @@ Redeploy after adding them — env vars are read at build time.
 **The hero.** `js/hero.js` draws points on a canvas that gather into a
 website, a phone, a shopping bag and a globe. It stops when it is off screen
 or paused, and shows one still frame under reduced motion. The earlier hero
-with the peonies and umbrellas is kept at the git tag `hero-peonies`.
+with the peonies and umbrellas is in commit `f361894`.
 
 **Motion.** `css/style.css` ends with a `prefers-reduced-motion` block that
 flattens every animation on the page. Anything you add is covered
