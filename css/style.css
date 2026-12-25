@@ -1,5 +1,5 @@
 /* Hallmark · shape: Photographic · genre: atmospheric · theme: brand · redesign: full · job: hire
- * paper: #160F0C and #F6ECD8 · accent: #C9A227 · display: Gloock · body: Inter · hero: Poster · nav: wordmark, links and the phone number · footer: colophon · signature: 用心打造 in gold, growing out of the peonies
+ * paper: #160F0C and #F6ECD8 · accent: #C9A227 · display: Gloock · body: Inter · hero: points that become a website · nav: wordmark, links and the phone number · footer: colophon
  * axes: dark/heavy-serif/gold · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, art ran behind the headline and the buttons; moved the mass to the right */
 /* Hallmark · reworded "Freelance web developer in Melbourne, building sites for small businesses." to "Freelance web developer in Melbourne" · 58 wanted a shorter hero line, the rest moved into the sentence below it */
@@ -150,27 +150,23 @@ section[id]{scroll-margin-top:var(--space-lg)}
 .dd-all:hover{color:var(--red)}
 
 /* ---- hero */
-.hero{position:relative;height:clamp(620px, 100svh, 1080px);overflow:clip;display:flex;flex-direction:column}
+.hero{position:relative;min-height:clamp(640px, 100svh, 1080px);overflow:clip;display:flex;flex-direction:column;background:#061615}
 .hero > .wrap,.hero-body > .wrap{width:100%}
-.hero-art{position:absolute;inset:0;width:100%;height:100%}
-.hero-front{position:absolute;right:0;bottom:0;height:100%;width:auto;aspect-ratio:1440/900;max-width:none}
-.made text,.made-seal text{font-family:var(--font-han);font-weight:900}
-.made text{font-size:132px}
-.made-seal text{font-size:42px}
-.hero-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding-bottom:var(--space-3xl)}
-.hero .inner{max-width:min(46rem, 60%)}
-.hero h1{font-size:var(--text-display);line-height:1.02;max-width:11ch}
-.hero .inner > p{font-size:var(--text-lead);line-height:1.5;max-width:34ch;margin-top:var(--space-lg)}
-.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-xl);margin-top:var(--space-xl)}
+.stage{position:relative;flex:1 1 0;min-height:clamp(210px, 38svh, 520px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-body{position:relative;z-index:2;padding-bottom:clamp(40px, 8svh, 88px);text-align:center}
+.hero h1{font-size:clamp(2.5rem, 1.3rem + 4.2vw, 4.75rem);line-height:1.04}
+.hero .inner > p{font-size:var(--text-lead);line-height:1.5;color:#C4D6D2;margin-top:var(--space-md)}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-sm) var(--space-xl);margin-top:var(--space-lg)}
 .pause{
   position:absolute;right:var(--gutter);bottom:var(--space-lg);z-index:3;min-height:44px;padding:0 var(--space-md);
-  background:rgba(22,15,12,.72);color:var(--muted);
+  background:rgba(6,22,21,.72);color:#C4D6D2;
   border:1px solid rgba(201,162,39,.26);
   font:400 .8125rem/1 var(--font-body);letter-spacing:.04em;cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   transition:color .2s,border-color .2s,background-color .2s;
 }
-.pause:hover{color:var(--gold-lt);border-color:rgba(201,162,39,.55);background:rgba(22,15,12,.88)}
+.pause:hover{color:var(--gold-lt);border-color:rgba(201,162,39,.55);background:rgba(6,22,21,.9)}
 .pause:active{color:var(--gold)}
 .pause[hidden]{display:none}
 
@@ -262,7 +258,6 @@ figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:var(--space-
   .body{grid-column:1}
   .spine{position:absolute;top:0;right:var(--gutter);font-size:2.75rem}
   .body > :is(h2,.lede),.about-text > :is(h2,.lede),.contact :is(h2,.lede){padding-right:var(--space-2xl)}
-  .fly.far{display:none}
   .menu,.steps,.dropdown{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about,.contact{grid-template-columns:minmax(0,1fr)}
   .about-pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-md);align-items:start}
@@ -276,9 +271,10 @@ figcaption{font-size:var(--text-sm);color:var(--fg-soft);margin-top:var(--space-
   .case.flip .shot{order:0}
   .tier{grid-template-columns:minmax(0,1fr)}
   .tier .price{text-align:left;order:-1}
-  .hero-body{align-items:flex-start;padding-top:var(--space-2xl)}
-  .hero .inner{max-width:none}
-  .made,.made-seal,.fly{display:none}
+  /* no free corner on a phone, so the button goes under the text */
+  .stage{min-height:clamp(170px, 30svh, 420px)}
+  .hero-body{padding-bottom:var(--space-md)}
+  .pause{position:static;align-self:center;margin-bottom:var(--space-lg)}
 }
 @media (max-width:560px){
   .menu,.steps,.dropdown,.foot{grid-template-columns:minmax(0,1fr)}

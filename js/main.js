@@ -88,20 +88,6 @@
   });
 })();
 
-/* Pause the hero artwork. The button is hidden in the markup and shown
-   here, because without JavaScript it would do nothing. */
-(function () {
-  var btn = document.getElementById('art-pause');
-  var hero = document.querySelector('.hero');
-  if (!btn || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  btn.hidden = false;
-  btn.addEventListener('click', function () {
-    var paused = hero.classList.toggle('paused');
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.textContent = paused ? 'Play the artwork' : 'Pause the artwork';
-  });
-})();
-
 /* Content rises as you reach it. The hidden state lives behind .rv-on, which
    is added here and nowhere else, so with JavaScript off or an old browser the
    page renders fully. Reduced motion skips the whole thing. */

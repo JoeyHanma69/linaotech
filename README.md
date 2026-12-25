@@ -5,11 +5,11 @@ for the contact form.
 
 ```
 linaotech/
-├── index.html        the whole page; hero artwork is inline SVG
+├── index.html        the whole page
 ├── css/
-│   ├── style.css     palette, type, layout
-│   └── hero.css      hero motion only — umbrellas, peonies, swallows, dust
+│   └── style.css     palette, type, layout
 ├── js/
+│   ├── hero.js       the hero: points that become a website
 │   └── main.js       contact form submit, honeypot timestamp
 ├── api/
 │   └── contact.js    Vercel serverless function → Resend
@@ -63,16 +63,10 @@ Redeploy after adding them — env vars are read at build time.
 
 ## Notes
 
-**The hero.** The artwork is inline SVG rather than an image file: it scales
-to any screen with no extra request, and the CSS animations need to reach
-inside it. Two umbrellas turn on 240s and 300s cycles in opposite directions,
-eleven peonies breathe on two timers, three butterflies and two swallows
-cross on separate paths, and smoke rises from three points behind the
-canopies. Nothing loops in step, so it never reads as a repeating GIF.
-
-**Performance.** The leaf edges use one `feTurbulence` filter per cluster,
-not per leaf — 2 instead of 21. If you add more foliage, keep it inside those
-two filtered groups.
+**The hero.** `js/hero.js` draws points on a canvas that gather into a
+website, a phone, a shopping bag and a globe. It stops when it is off screen
+or paused, and shows one still frame under reduced motion. The earlier hero
+with the peonies and umbrellas is kept at the git tag `hero-peonies`.
 
 **Motion.** `css/style.css` ends with a `prefers-reduced-motion` block that
 flattens every animation on the page. Anything you add is covered
@@ -90,7 +84,7 @@ build it or remove the link — a dead nav item is worse than no nav item.
 
 `index.html` links them with a version string: `/css/style.css?v=4`.
 Bump that number in all three links whenever you change `css/style.css`,
-`css/hero.css` or `js/main.js`. A new URL is a new cache entry, so every
+`js/hero.js` or `js/main.js`. A new URL is a new cache entry, so every
 browser fetches the new file instead of serving whatever it already has.
 Without it, a returning visitor can run your new HTML against your old
 stylesheet, which breaks the layout in ways that look random.
