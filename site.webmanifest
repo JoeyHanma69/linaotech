@@ -1,6 +1,6 @@
 {
-  "name": "Linao Tech",
-  "short_name": "Linao Tech",
+  "name": "Linao Solutions",
+  "short_name": "Linao Solutions",
   "icons": [
     { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
