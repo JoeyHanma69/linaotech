@@ -50,6 +50,7 @@
         form.reset();
         if (started) started.value = String(Date.now());
         say('Thanks. I’ll come back to you within 24 hours.', 'ok');
+        document.dispatchEvent(new CustomEvent('enquiry-sent'));
       })
       .catch(function () {
         say('That didn’t send. Email me directly and I’ll pick it up.', 'err');

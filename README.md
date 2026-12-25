@@ -10,6 +10,7 @@ linaotech/
 │   └── style.css     palette, type, layout
 ├── js/
 │   ├── hero.js       the hero: points that become a website
+│   ├── dots.js       the small dotted pictures and section names
 │   └── main.js       contact form submit, honeypot timestamp
 ├── api/
 │   └── contact.js    Vercel serverless function → Resend
@@ -83,8 +84,8 @@ build it or remove the link — a dead nav item is worse than no nav item.
 ## Changing the CSS or JS
 
 `index.html` links them with a version string: `/css/style.css?v=4`.
-Bump that number in all three links whenever you change `css/style.css`,
-`js/hero.js` or `js/main.js`. A new URL is a new cache entry, so every
+Bump that number in every link whenever you change `css/style.css`,
+or any file in `js/`. A new URL is a new cache entry, so every
 browser fetches the new file instead of serving whatever it already has.
 Without it, a returning visitor can run your new HTML against your old
 stylesheet, which breaks the layout in ways that look random.

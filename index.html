@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E7%94%A8%E5%BF%83%E6%89%93%E9%80%A0%E5%8C%A0%E6%9C%8D%E5%8A%A1%E6%B5%81%E7%A8%8B%E4%BD%9C%E5%93%81%E5%85%B3%E4%BA%8E%E8%81%94%E7%B3%BB%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E7%94%A8%E5%BF%83%E6%89%93%E9%80%A0%E5%8C%A0%E6%9C%8D%E5%8A%A1%E6%B5%81%E7%A8%8B%E4%BD%9C%E5%93%81%E5%85%B3%E4%BA%8E%E8%81%94%E7%B3%BB%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap"></noscript>
-<link rel="stylesheet" href="/css/style.css?v=22">
+<link rel="stylesheet" href="/css/style.css?v=23">
 </head>
 <body>
 
@@ -116,28 +116,32 @@
 
 <main id="main" tabindex="-1">
 
-  <section id="services" class="paper">
+  <section id="services">
     <div class="wrap sec">
       <div class="body">
         <h2>Affordable websites for Melbourne small businesses</h2>
         <p class="lede">Websites, Shopify stores and web apps for small businesses around Melbourne. Pick the size that fits. Every price below is what you actually pay.</p>
         <ul class="tiers">
           <li class="tier">
+            <div class="dots" data-dots="page" aria-hidden="true"></div>
             <div><h3>One-pager</h3><p class="fit">Tradies, sole traders, anyone who just needs to exist online by next month.</p></div>
             <p>One page that does the job. Works properly on phones, has a contact form, a map and your opening hours. Up in a week.</p>
             <p class="price">Under $500</p>
           </li>
           <li class="tier">
+            <div class="dots" data-dots="pages" aria-hidden="true"></div>
             <div><h3>Starter site</h3><p class="fit">Cafes, barbers, studios. Anyone who needs more than one page.</p></div>
             <p>Up to five pages. Services or a menu, an about page, photos, and the SEO basics done on each one. Up in two weeks.</p>
             <p class="price">$500 to $1,000</p>
           </li>
           <li class="tier">
+            <div class="dots" data-dots="chart" aria-hidden="true"></div>
             <div><h3>Business site</h3><p class="fit">Businesses that will keep adding to the site after it launches.</p></div>
             <p>Up to twelve pages, a blog you can update without calling me, an enquiry form, and analytics so you can see who is actually visiting. Up in three weeks.</p>
             <p class="price">$1,000 to $1,500</p>
           </li>
           <li class="tier">
+            <div class="dots" data-dots="calendar" aria-hidden="true"></div>
             <div><h3>Custom build</h3><p class="fit">For when the spreadsheet and the inbox stopped coping.</p></div>
             <p>An app, not a website. Booking systems, customer logins, dashboards, or Shopify work the theme cannot do. I quote it properly after we talk. Four to six weeks.</p>
             <p class="price">$2,000 to $2,500</p>
@@ -183,15 +187,15 @@
     </div>
   </section>
 
-  <section id="process">
+  <section id="process" class="deep">
     <div class="wrap sec">
       <div class="body">
         <h2>How it works</h2>
         <ol class="steps">
-          <li><h3>We talk</h3><p>Fifteen minutes on the phone or over email. You tell me what the site has to do.</p></li>
-          <li><h3>Fixed quote</h3><p>One price, agreed before I write anything. I do not bill by the hour.</p></li>
-          <li><h3>Build</h3><p>Half up front, half when it goes live. You see a draft while I can still change things, not after.</p></li>
-          <li><h3>Live</h3><p>Two rounds of changes, then it is live. The domain, the hosting and the code are yours, not mine.</p></li>
+          <li><div class="dots" data-dots="talk" aria-hidden="true"></div><h3>We talk</h3><p>Fifteen minutes on the phone or over email. You tell me what the site has to do.</p></li>
+          <li><div class="dots" data-dots="price" aria-hidden="true"></div><h3>Fixed quote</h3><p>One price, agreed before I write anything. I do not bill by the hour.</p></li>
+          <li><div class="dots" data-dots="code" aria-hidden="true"></div><h3>Build</h3><p>Half up front, half when it goes live. You see a draft while I can still change things, not after.</p></li>
+          <li><div class="dots" data-dots="world" aria-hidden="true"></div><h3>Live</h3><p>Two rounds of changes, then it is live. The domain, the hosting and the code are yours, not mine.</p></li>
         </ol>
       </div>
       <p class="spine" lang="zh-Hans" aria-hidden="true">流程</p>
@@ -273,13 +277,14 @@
     </div>
   </section>
 
-  <section id="contact" class="red">
+  <section id="contact" class="deep">
     <div class="wrap sec">
       <div class="body contact">
         <div>
           <h2>Start a project</h2>
           <p class="lede">Tell me what your business does and what you need the site to do. I come back within a day with a price.</p>
           <p class="reach"><a href="tel:+61423239004">0423 239 004</a><a href="mailto:linaojoseph3111@gmail.com">linaojoseph3111@gmail.com</a></p>
+          <div class="dots" data-dots="letter" aria-hidden="true"></div>
         </div>
         <div>
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
@@ -323,8 +328,9 @@
   </div>
 </footer>
 
-<script src="/js/hero.js?v=22" defer></script>
-<script src="/js/main.js?v=22" defer></script>
+<script src="/js/hero.js?v=23" defer></script>
+<script src="/js/dots.js?v=23" defer></script>
+<script src="/js/main.js?v=23" defer></script>
 
 <script type="application/ld+json">
 {
