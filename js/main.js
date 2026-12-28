@@ -61,7 +61,16 @@
         document.dispatchEvent(new CustomEvent('enquiry-sent'));
       })
       .catch(function () {
-        say('That didn’t send. Email me directly and I’ll pick it up.', 'err');
+        /* Nothing typed is lost: hand it to their own email app, ready to send. */
+        var d = Object.fromEntries(new FormData(form));
+        var link = document.createElement('a');
+        link.href = 'mailto:linaojoseph3111@gmail.com?subject=' +
+          encodeURIComponent('Website enquiry from ' + d.name) + '&body=' +
+          encodeURIComponent(String(d.message).slice(0, 1500) + '\n\n' + d.name + '\n' + d.email + (d.phone ? '\n' + d.phone : ''));
+        link.textContent = 'Send it from your email instead';
+        say('That didn’t go through. ', 'err');
+        msg.appendChild(link);
+        msg.appendChild(document.createTextNode(', or call 0423 239 004. Your message is still in the form.'));
       })
       .finally(function () {
         button.disabled = false;

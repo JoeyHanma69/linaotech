@@ -1,10 +1,13 @@
 /* POST /api/contact — Vercel serverless function
  *
  * Sends the enquiry to your inbox via Resend.
- * Set these in Vercel → Settings → Environment Variables:
+ * Set this in Vercel → Settings → Environment Variables:
  *   RESEND_API_KEY   your key from resend.com
- *   CONTACT_TO       where enquiries land, e.g. you@linaotech.com.au
- *   CONTACT_FROM     a verified sender, e.g. "Linao Tech <hello@linaotech.com.au>"
+ * Optional:
+ *   CONTACT_TO       where enquiries land. Default: Joey's Gmail.
+ *   CONTACT_FROM     a sender on a domain verified in Resend. The default is
+ *                    Resend's test sender, which only delivers to the address
+ *                    the Resend account was opened with.
  */
 
 const MIN_FILL_MS = 3000; // a human takes longer than this to fill the form
@@ -55,11 +58,11 @@ export default async function handler(req, res) {
   }
 
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO;
-  const from = process.env.CONTACT_FROM;
+  const to = process.env.CONTACT_TO || 'linaojoseph3111@gmail.com';
+  const from = process.env.CONTACT_FROM || 'Linao Tech <onboarding@resend.dev>';
 
-  if (!key || !to || !from) {
-    console.error('contact: missing RESEND_API_KEY, CONTACT_TO or CONTACT_FROM');
+  if (!key) {
+    console.error('contact: missing RESEND_API_KEY');
     return res.status(500).json({ error: 'Mail is not configured yet.' });
   }
 

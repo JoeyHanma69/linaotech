@@ -47,8 +47,8 @@ Then in **Vercel → Settings → Environment Variables** add:
 | Key | Value |
 | --- | --- |
 | `RESEND_API_KEY` | your key from resend.com |
-| `CONTACT_TO` | where enquiries land |
-| `CONTACT_FROM` | a verified sender, e.g. `Linao Tech <hello@linaotech.com.au>` |
+| `CONTACT_TO` | optional, defaults to Joey's Gmail |
+| `CONTACT_FROM` | optional, a sender on a domain verified in Resend. Without it, Resend's test sender is used, which only delivers to the address the Resend account was opened with |
 
 Redeploy after adding them — env vars are read at build time.
 
