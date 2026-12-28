@@ -31,14 +31,14 @@
 
 <link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=25">
+<link rel="stylesheet" href="/css/style.css?v=26">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="bar"><div class="wrap">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/">
         <span class="seal-sm" aria-hidden="true"><svg viewBox="112 118 288 276" width="15" height="14" fill="currentColor" focusable="false"><rect x="112" y="118" width="288" height="76" rx="6"/><rect x="218" y="118" width="76" height="276" rx="6"/><rect x="112" y="318" width="182" height="76" rx="6"/></svg></span>
@@ -55,9 +55,10 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
-      <a class="nav-phone" href="tel:+61423239004">
-        0423 239 004
-      </a>
+      <div class="bar-end">
+        <a class="nav-phone" href="tel:+61423239004">0423 239 004</a>
+        <a class="btn btn-sm" href="#contact">Start a project</a>
+      </div>
       <div class="dropdown" id="svc-menu" hidden>
         <div class="dd-col">
           <p class="menu-h">Websites</p>
@@ -90,7 +91,7 @@
         <a class="dd-all" href="#services">See all services and prices</a>
       </div>
     </nav>
-  </div>
+  </div></div>
 
   <!-- Points that gather into a website, a phone, a shopping bag and a globe. Drawn by js/hero.js. -->
   <div class="stage" aria-hidden="true"><canvas id="points"></canvas></div>
@@ -122,25 +123,25 @@
             <div class="dots" data-dots="page" aria-hidden="true"></div>
             <div><h3>One-pager</h3><p class="fit">Tradies, sole traders, anyone who just needs to exist online by next month.</p></div>
             <p>One page that does the job. Works properly on phones, has a contact form, a map and your opening hours. Up in a week.</p>
-            <p class="price">Under $500</p>
+            <div class="buy"><p class="price">Under $500</p><a class="ask" href="#contact" data-plan="one-pager">Ask about this<span class="vh">: one-page website</span></a></div>
           </li>
           <li class="tier">
             <div class="dots" data-dots="pages" aria-hidden="true"></div>
             <div><h3>Starter site</h3><p class="fit">Cafes, barbers, studios. Anyone who needs more than one page.</p></div>
             <p>Up to five pages. Services or a menu, an about page, photos, and the SEO basics done on each one. Up in two weeks.</p>
-            <p class="price">$500 to $1,000</p>
+            <div class="buy"><p class="price">$500 to $1,000</p><a class="ask" href="#contact" data-plan="starter">Ask about this<span class="vh">: starter site</span></a></div>
           </li>
           <li class="tier">
             <div class="dots" data-dots="chart" aria-hidden="true"></div>
             <div><h3>Business site</h3><p class="fit">Businesses that will keep adding to the site after it launches.</p></div>
             <p>Up to twelve pages, a blog you can update without calling me, an enquiry form, and analytics so you can see who is actually visiting. Up in three weeks.</p>
-            <p class="price">$1,000 to $1,500</p>
+            <div class="buy"><p class="price">$1,000 to $1,500</p><a class="ask" href="#contact" data-plan="business">Ask about this<span class="vh">: business site</span></a></div>
           </li>
           <li class="tier">
             <div class="dots" data-dots="calendar" aria-hidden="true"></div>
             <div><h3>Custom build</h3><p class="fit">For when the spreadsheet and the inbox stopped coping.</p></div>
             <p>An app, not a website. Booking systems, customer logins, dashboards, or Shopify work the theme cannot do. I quote it properly after we talk. Four to six weeks.</p>
-            <p class="price">$2,000 to $2,500</p>
+            <div class="buy"><p class="price">$2,000 to $2,500</p><a class="ask" href="#contact" data-plan="custom">Ask about this<span class="vh">: custom build</span></a></div>
           </li>
         </ul>
         <p class="note">Prices are in Australian dollars and include GST if it applies. If you need something another company charges for, like a domain name, it is listed in your quote before you decide. <a href="/terms">Terms</a> and <a href="/refunds">refunds</a>.</p>
@@ -287,6 +288,7 @@
           <div class="dots" data-dots="letter" aria-hidden="true"></div>
         </div>
         <div>
+      <p id="picked" role="status" hidden></p>
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="started" id="started" value="0">
@@ -337,9 +339,11 @@
   </div>
 </footer>
 
-<script src="/js/hero.js?v=25" defer></script>
-<script src="/js/dots.js?v=25" defer></script>
-<script src="/js/main.js?v=25" defer></script>
+<script src="/js/hero.js?v=26" defer></script>
+<script src="/js/dots.js?v=26" defer></script>
+<script src="/js/main.js?v=26" defer></script>
+<script src="/js/field.js?v=26" defer></script>
+<script src="/js/feel.js?v=26" defer></script>
 
 <script type="application/ld+json">
 {

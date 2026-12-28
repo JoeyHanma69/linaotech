@@ -70,13 +70,27 @@
     g.setTransform(d, 0, 0, d, 0, 0);
   }
 
+  /* Where the pointer is, eased, so the drawing leans towards you and the
+     points nearest to you step aside. */
+  var yaw = 0, pitch = 0, wantYaw = 0, wantPitch = 0, hx = -999, hy = -999, push = 0, wantPush = 0;
+  var hero = cv.closest('.hero') || cv;
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = cv.getBoundingClientRect();
+    hx = e.clientX - r.left; hy = e.clientY - r.top;
+    wantYaw = (hx / r.width - 0.5) * 0.9; wantPitch = Math.max(-0.35, Math.min(0.35, (hy / r.height - 0.5) * 0.5));
+    wantPush = 1;
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () { wantYaw = wantPitch = wantPush = 0; });
+
   function ease(v) { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); }
 
   function draw() {
     g.clearRect(0, 0, W, H);
     var a = Math.floor(t / STEP) % 4, b = (a + 1) % 4, m = Math.max(0, (t % STEP - HOLD) / MORPH);
     var A = shapes[a], B = shapes[b], scale = Math.min(W / 3.7, H / 2.5);
-    var spin = t * 0.35, sway = Math.sin(t * 0.7) * 0.34;
+    var spin = t * 0.35 + yaw, sway = Math.sin(t * 0.7) * 0.34 + yaw;
+    var cp = Math.cos(pitch), sp = Math.sin(pitch), R = Math.max(60, scale * 0.42);
     var cs = Math.cos(spin), ss = Math.sin(spin), cf = Math.cos(sway), sf = Math.sin(sway);
     var ac = a === 3 ? cs : cf, as = a === 3 ? ss : sf, bc = b === 3 ? cs : cf, bs = b === 3 ? ss : sf;
     var dot = Math.max(1, Math.min(1.7, scale / 130));
@@ -84,9 +98,14 @@
       var p = A[n], q = B[n], l = lag[n], k = ease(m * 1.5 - l * 0.5), w = Math.sin(k * Math.PI) * 0.26;
       var px = p[0] * ac + p[2] * as, pz = p[2] * ac - p[0] * as;
       var qx = q[0] * bc + q[2] * bs, qz = q[2] * bc - q[0] * bs;
-      var z = pz + (qz - pz) * k, f = 3.4 / (3.4 + z);
+      var z0 = pz + (qz - pz) * k, y0 = p[1] + (q[1] - p[1]) * k;
+      var z = z0 * cp + y0 * sp, f = 3.4 / (3.4 + z);
       var x = W / 2 + (px + (qx - px) * k + Math.cos(l * 40) * w) * scale * f;
-      var y = H / 2 + (p[1] + (q[1] - p[1]) * k + Math.sin(l * 40) * w) * scale * f;
+      var y = H / 2 + (y0 * cp - z0 * sp + Math.sin(l * 40) * w) * scale * f;
+      if (push > 0.01) {
+        var dx = x - hx, dy = y - hy, d2 = dx * dx + dy * dy;
+        if (d2 < R * R && d2 > 0.01) { var dd = Math.sqrt(d2), u = (1 - dd / R) * (1 - dd / R) * push * (18 + l * 34) / dd; x += dx * u; y += dy * u; }
+      }
       var gold = (k < 0.5 ? p : q)[3], r = (gold ? 1.2 : 1) * dot * f;
       g.globalAlpha = Math.max(0.18, Math.min(1, 0.76 - z * 0.6));
       g.fillStyle = gold ? '#FFC04D' : '#8FF0DF';
@@ -100,6 +119,7 @@
     raf = requestAnimationFrame(tick);
     if (last) t += Math.min(now - last, 60) / 1000;
     last = now;
+    yaw += (wantYaw - yaw) * 0.07; pitch += (wantPitch - pitch) * 0.07; push += (wantPush - push) * 0.1;
     draw();
   }
   function sync() {

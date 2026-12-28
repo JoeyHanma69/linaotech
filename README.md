@@ -64,6 +64,11 @@ Redeploy after adding them — env vars are read at build time.
 
 ## Notes
 
+**The ground.** `js/field.js` draws the dotted dunes behind the page. They only move
+when the visitor scrolls, points or clicks. `js/feel.js` holds the button fill, the
+menu that returns on scroll up, the tilt on work pictures, and `data-plan` links that
+start the enquiry message. From another page, link to `/?plan=starter#contact`.
+
 **The hero.** `js/hero.js` draws points on a canvas that gather into a
 website, a phone, a shopping bag and a globe. It stops when it is off screen
 or paused, and shows one still frame under reduced motion. The earlier hero
